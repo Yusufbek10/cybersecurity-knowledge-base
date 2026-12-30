@@ -1,0 +1,14 @@
+title: Cron Job with Network Tool in Lab (Concept)
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    exe|endswith:
+      - '/curl'
+      - '/wget'
+      - '/nc'
+      - '/ncat'
+  condition: selection
+level: medium
+note: Many legitimate jobs use curl/wget. Baseline first.

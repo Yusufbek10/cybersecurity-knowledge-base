@@ -1,0 +1,10 @@
+title: DNS High-Entropy Subdomain Burst (Starter)
+logsource:
+  product: dns
+detection:
+  selection:
+    query|re: '^[a-z0-9]{20,}\.'
+  timeframe: 10m
+  condition: count() by client >= 50
+level: medium
+note: Starter pattern. Tune with baselined CDN/antivirus domains.

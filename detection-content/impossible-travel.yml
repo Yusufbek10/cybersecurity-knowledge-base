@@ -1,0 +1,10 @@
+title: Impossible Travel Logon Pattern (Starter Logic)
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+  condition: selection | count() by AccountName > 1
+level: medium
+note: Needs geo-IP enrichment and VPN/proxy context. Starter logic only.

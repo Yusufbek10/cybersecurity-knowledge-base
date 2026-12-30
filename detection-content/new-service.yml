@@ -1,0 +1,10 @@
+title: New Windows Service Installed
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  condition: selection
+level: high
+note: Correlate with change tickets.

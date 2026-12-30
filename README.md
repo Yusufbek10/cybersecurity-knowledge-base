@@ -74,7 +74,12 @@ cybersecurity-knowledge-base/
 ├── osint-automation/          # safe Python OSINT inventory patterns
 ├── ot-ics-security/           # Purdue model + OT segmentation
 ├── blockchain-security/       # wallet/contract audit checklist basics
-└── privacy-engineering/       # data maps, retention, log redaction
+├── privacy-engineering/       # data maps, retention, log redaction
+├── windows-mastery/           # registry/services/tasks/LOLBins awareness/logs
+├── api-mastery/               # REST/GraphQL/versioning/webhooks/fuzzing safety
+├── forensics-labs/            # hands-on evidence/timeline/PCAP labs
+├── detection-content/         # starter Sigma-style YAML rules + tuning
+└── career-projects/           # 10 buildable portfolio projects
 ├── cloud-security/            # AWS/Azure/GCP and container security starters
 ├── mobile-security/           # mobile app security starter
 ├── iot-security/              # IoT/embedded security starter
