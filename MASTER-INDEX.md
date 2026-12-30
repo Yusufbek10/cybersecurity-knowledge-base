@@ -3,7 +3,7 @@
 Auto-generated index of this knowledge base.
 
 
-## (root) (9)
+## (root) (10)
 
 - [Contributing](CONTRIBUTING.md)
 - [English](ENGLISH.md)
@@ -14,6 +14,7 @@ Auto-generated index of this knowledge base.
 - [Mega Path](MEGA-PATH.md)
 - [Readme](README.md)
 - [Start Here](START-HERE.md)
+- [Website](WEBSITE.md)
 
 ## .github (3)
 
@@ -174,6 +175,16 @@ Auto-generated index of this knowledge base.
 - [Secure Coding And Cs Security](computer-science/secure-coding-and-cs-security.md)
 - [Software Engineering](computer-science/software-engineering.md)
 - [Theory Of Computation](computer-science/theory-of-computation.md)
+
+## crypto-challenges (7)
+
+- [01 Base64](crypto-challenges/01-base64.md)
+- [02 Hex](crypto-challenges/02-hex.md)
+- [03 Xor Single Byte](crypto-challenges/03-xor-single-byte.md)
+- [04 Hash Identification](crypto-challenges/04-hash-identification.md)
+- [05 Caesar Rot](crypto-challenges/05-caesar-rot.md)
+- [06 Jwt Decode](crypto-challenges/06-jwt-decode.md)
+- [Readme](crypto-challenges/README.md)
 
 ## crypto-lab (7)
 
@@ -384,6 +395,16 @@ Auto-generated index of this knowledge base.
 
 - [Readme](osint-automation/README.md)
 
+## osint-workbook (7)
+
+- [01 Domain Footprint](osint-workbook/01-domain-footprint.md)
+- [02 Email Format](osint-workbook/02-email-format.md)
+- [03 Github Osint](osint-workbook/03-github-osint.md)
+- [04 Wayback](osint-workbook/04-wayback.md)
+- [05 Ct Logs](osint-workbook/05-ct-logs.md)
+- [06 Osint Report](osint-workbook/06-osint-report.md)
+- [Readme](osint-workbook/README.md)
+
 ## ot-ics-security (1)
 
 - [Readme](ot-ics-security/README.md)
@@ -417,6 +438,16 @@ Auto-generated index of this knowledge base.
 ## privacy-engineering (1)
 
 - [Readme](privacy-engineering/README.md)
+
+## project-builds (7)
+
+- [01 Log Analyzer V2](project-builds/01-log-analyzer-v2.md)
+- [02 Header Auditor](project-builds/02-header-auditor.md)
+- [03 Inventory Cli](project-builds/03-inventory-cli.md)
+- [04 Mini Api Authz](project-builds/04-mini-api-authz.md)
+- [05 Detection Pack](project-builds/05-detection-pack.md)
+- [06 Portfolio Site](project-builds/06-portfolio-site.md)
+- [Readme](project-builds/README.md)
 
 ## purple-team (1)
 
@@ -551,9 +582,10 @@ Auto-generated index of this knowledge base.
 - [Sqlmap Essentials Uz Toliq](tools/sqlmap/SQLMap-Essentials-UZ-TOLIQ.md)
 - [Windows Tools](tools/windows-tools.md)
 
-## translations (3)
+## translations (4)
 
 - [Readme](translations/README.md)
+- [Readme](translations/ru/README.md)
 - [Readme](translations/uz/README.md)
 - [Start Here](translations/uz/START-HERE.md)
 
@@ -575,8 +607,16 @@ Auto-generated index of this knowledge base.
 - [Readme](vulnerabilities/README.md)
 - [Responsible Disclosure](vulnerabilities/responsible-disclosure.md)
 
-## web-assessment-lab (1)
+## web-assessment-lab (9)
 
+- [01 Setup Scope](web-assessment-lab/01-setup-scope.md)
+- [02 Proxy Map](web-assessment-lab/02-proxy-map.md)
+- [03 Content Discovery](web-assessment-lab/03-content-discovery.md)
+- [04 Manual Tests](web-assessment-lab/04-manual-tests.md)
+- [05 Tool Confirm](web-assessment-lab/05-tool-confirm.md)
+- [06 Report](web-assessment-lab/06-report.md)
+- [07 Fix Retest](web-assessment-lab/07-fix-retest.md)
+- [08 Cleanup](web-assessment-lab/08-cleanup.md)
 - [Readme](web-assessment-lab/README.md)
 
 ## web-mastery (13)

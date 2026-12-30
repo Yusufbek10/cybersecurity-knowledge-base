@@ -88,7 +88,10 @@ cybersecurity-knowledge-base/
 ├── scripts/                   # runnable lab scripts (Python/Bash/PowerShell)
 ├── labs-data/                 # synthetic logs/datasets for practice
 ├── web-assessment-lab/        # end-to-end Juice Shop assessment project
-└── ctf-deep/                  # CTF category deep tracks
+├── ctf-deep/                  # CTF category deep tracks
+├── crypto-challenges/         # beginner crypto/CTF workbook with samples
+├── osint-workbook/            # public-source exercises on example/lab domains
+└── project-builds/            # step-by-step builds with test skeletons
 ├── cloud-security/            # AWS/Azure/GCP and container security starters
 ├── mobile-security/           # mobile app security starter
 ├── iot-security/              # IoT/embedded security starter

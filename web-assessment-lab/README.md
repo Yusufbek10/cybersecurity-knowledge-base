@@ -1,38 +1,22 @@
 # End-to-End Web Assessment Lab (Juice Shop Local)
 
-A complete authorized-lab project from setup to report. Target: OWASP Juice Shop on `127.0.0.1:3000` only.
+Full phase book. Target remains `127.0.0.1:3000` only.
 
-## Phase 1 — Setup
-1. Run Juice Shop locally: `docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop`
-2. Snapshot/notes: version, URL, network mode.
-3. Create two lab accounts (A/B) inside the app.
+## Phases
 
-## Phase 2 — Recon (passive/manual)
-1. Browse normally; map top nav, search, login, basket.
-2. Proxy through Burp/ZAP; save endpoint inventory.
-3. Record technology/headers with curl.
+- [Phase 1 — Setup and Scope](01-setup-scope.md)
+- [Phase 2 — Proxy Mapping](02-proxy-map.md)
+- [Phase 3 — Content Discovery Safely](03-content-discovery.md)
+- [Phase 4 — Manual Canary Tests](04-manual-tests.md)
+- [Phase 5 — Tool-Assisted Confirmation](05-tool-confirm.md)
+- [Phase 6 — Report Writing](06-report.md)
+- [Phase 7 — Fix and Retest (Builder Track)](07-fix-retest.md)
+- [Phase 8 — Cleanup and Archive](08-cleanup.md)
 
-## Phase 3 — Content/API discovery (low rate)
-1. Small ffuf run on localhost with SecLists quick list; filters `-fc 404 -ac`.
-2. Extract JS API routes from bundles.
-3. Build endpoint/auth matrix.
+## Overview
 
-## Phase 4 — Manual validation (canaries)
-1. XSS lesson: lab alert payload in search/comment (local only).
-2. Authz: User A requests User B object IDs in lab.
-3. SQLi lesson: follow Juice Shop challenges; confirm with minimal requests.
-4. File/upload lessons per app guidance.
+Setup → proxy map → low-rate discovery → manual canaries → tool confirmation (lab) → report → fix/retest (custom app) → cleanup.
 
-## Phase 5 — Tool-assisted confirmation (lab only)
-1. SQLMap level1/risk1 on a known lab parameter via saved request.
-2. Compare Burp traffic; stop at banner/canary proof.
-3. Do not dump tables.
+## Rules
 
-## Phase 6 — Report
-Use the [bug bounty template](../templates/bug-bounty-report-template.md). Include scope (localhost lab), steps, redacted evidence, impact, fix, retest.
-
-## Phase 7 — Fix and retest (builder track)
-Fork/customize a tiny vulnerable app if you want: introduce a bug, fix with parameterized query/authz, prove regression test passes.
-
-## Cleanup
-Stop container, delete proxy history with cookies, remove ffuf/sqlmap outputs.
+Local lab only. Two test accounts you created. No real user data. Low rates. Stop at minimal proof.
