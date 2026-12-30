@@ -10,6 +10,11 @@ Original repository tagline preserved from the first commit:
 
 > “Your cybersecurity hub! Learn about ethical hacking, pentesting, bug bounty, CVEs, vulnerabilities, payloads, security tools, programming, automation, real-world research, and my personal experiences.”
 
+## Monster navigation
+
+- **[Mega Path](MEGA-PATH.md)** — walk the entire repo in order, Stage 0 → Stage 8.
+- **[Master Index](MASTER-INDEX.md)** — every Markdown page grouped by folder.
+
 ## Start here
 
 | If you are... | Read first |
