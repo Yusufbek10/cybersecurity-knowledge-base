@@ -34,6 +34,15 @@ Start with these in order:
 
 Do not rush this phase. Most advanced security work is easier when you understand how the underlying systems work.
 
+## Pentester Blueprint + Computer Science
+
+If you want the big picture, read:
+
+- [Pentester Blueprint track](pentester-blueprint/README.md) — Technology + Hacking Knowledge + Hacker Mindset.
+- [Computer Science track](computer-science/README.md) — how computers, operating systems, programming, data, algorithms, and networks work.
+
+The [90-day plan](pentester-blueprint/90-day-plan.md) turns those tracks into weekly actions.
+
 ## Step 3 — Learn how web applications work
 
 Read:

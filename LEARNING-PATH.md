@@ -2,6 +2,17 @@
 
 This roadmap is practical rather than exhaustive. Use it as a checklist, not a race.
 
+## The Pentester Blueprint formula
+
+Effective pentester = Technology knowledge + Hacking knowledge + Hacker mindset.
+
+- Technology: [Computer Science track](computer-science/README.md), [Linux](linux/README.md), [Windows](windows/README.md), [Networking](networking/README.md).
+- Hacking knowledge: [Web security](web-security/README.md), [Enumeration](enumeration/README.md), [Bug bounty](bug-bounty/README.md).
+- Mindset: [Pentester Blueprint track](pentester-blueprint/README.md) and [hacker mindset](pentester-blueprint/hacker-mindset.md).
+
+Start Phase 0 below, then take the [skills inventory](pentester-blueprint/skills-inventory.md).
+
+
 ![Learning path](assets/diagrams/learning-path.svg)
 
 ## Phase 0 — Computer confidence

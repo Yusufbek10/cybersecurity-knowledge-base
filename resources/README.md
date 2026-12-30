@@ -5,6 +5,7 @@ A vetted starting list. Quality matters more than quantity.
 ## Catalogs
 
 - [Cybersecurity platform directory](cybersecurity-platform-directory.md)
+- [Platform learning paths](platform-learning-paths.md)
 - [GitHub repositories](github-repos.md)
 - [Websites and databases](websites.md)
 - [OSINT resources](osint-resources.md)

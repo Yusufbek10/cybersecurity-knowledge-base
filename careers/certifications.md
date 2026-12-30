@@ -45,3 +45,5 @@ Certifications can open interviews, but hands-on ability keeps the job.
 - Do not collect certificates without projects.
 - Use official objectives as a study checklist.
 - Build a lab project related to each certification.
+
+For the career-planning view, see [Pentester Blueprint Chapter 6](../pentester-blueprint/chapter-06-certifications-and-degrees.md) and the [career roadmap](../pentester-blueprint/career-roadmap.md).

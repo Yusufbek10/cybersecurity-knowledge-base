@@ -15,6 +15,8 @@ Original repository tagline preserved from the first commit:
 | If you are... | Read first |
 |---|---|
 | Completely new to cybersecurity | [`START-HERE.md`](START-HERE.md) → [`LEARNING-PATH.md`](LEARNING-PATH.md) |
+| Following the Pentester Blueprint | [`pentester-blueprint/README.md`](pentester-blueprint/README.md) |
+| Learning computer science foundations | [`computer-science/README.md`](computer-science/README.md) |
 | Studying networking | [`networking/README.md`](networking/README.md) |
 | Learning Linux | [`linux/README.md`](linux/README.md) |
 | Learning Windows / Active Directory | [`windows/README.md`](windows/README.md) |
@@ -31,8 +33,11 @@ cybersecurity-knowledge-base/
 ├── START-HERE.md              # guided first steps
 ├── LEARNING-PATH.md           # beginner → practitioner roadmap
 ├── ETHICS.md                  # legal and responsible-use rules
+├── ENGLISH.md                 # English-first language policy
 ├── GLOSSARY.md                # common security terms
 ├── CONTRIBUTING.md            # how to add resources and guides
+├── pentester-blueprint/       # Technology + Hacking Knowledge + Hacker Mindset
+├── computer-science/          # CS fundamentals for security learners
 ├── assets/diagrams/           # original SVG diagrams
 ├── fundamentals/              # CIA triad, risk, cryptography, IAM, SOC
 ├── linux/                     # terminal, filesystem, permissions, hardening

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Computer Science Map for Security">
+<rect width="100%" height="100%" fill="#0b1220"/>
+<text x="32" y="42" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#e5e7eb">Computer Science Map for Security</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker></defs>
+<rect x="40" y="90" width="200" height="85" rx="14" fill="#1e3a8a" stroke="#334155" stroke-width="1.5"/>
+<text x="56" y="122.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Hardware and OS</text>
+<text x="56" y="141.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">CPU · Memory · Files</text>
+<rect x="280" y="90" width="200" height="85" rx="14" fill="#065f46" stroke="#334155" stroke-width="1.5"/>
+<text x="296" y="122.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Programming</text>
+<text x="296" y="141.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Python · JS · Logic</text>
+<rect x="520" y="90" width="200" height="85" rx="14" fill="#7c2d12" stroke="#334155" stroke-width="1.5"/>
+<text x="536" y="122.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Data and Algorithms</text>
+<text x="536" y="141.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Structures · Complexity</text>
+<rect x="760" y="90" width="160" height="85" rx="14" fill="#581c87" stroke="#334155" stroke-width="1.5"/>
+<text x="776" y="122.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Discrete Math</text>
+<text x="776" y="141.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Logic · Graphs</text>
+<rect x="40" y="225" width="200" height="85" rx="14" fill="#713f12" stroke="#334155" stroke-width="1.5"/>
+<text x="56" y="257.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Databases</text>
+<text x="56" y="276.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">SQL · Transactions</text>
+<rect x="280" y="225" width="200" height="85" rx="14" fill="#0369a1" stroke="#334155" stroke-width="1.5"/>
+<text x="296" y="257.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Networks</text>
+<text x="296" y="276.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">TCP/IP · DNS · HTTP</text>
+<rect x="520" y="225" width="200" height="85" rx="14" fill="#0f766e" stroke="#334155" stroke-width="1.5"/>
+<text x="536" y="257.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Software Engineering</text>
+<text x="536" y="276.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Git · Testing · APIs</text>
+<rect x="760" y="225" width="160" height="85" rx="14" fill="#334155" stroke="#334155" stroke-width="1.5"/>
+<text x="776" y="257.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Theory</text>
+<text x="776" y="276.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Automata · Limits</text>
+<rect x="155" y="365" width="300" height="85" rx="14" fill="#991b1b" stroke="#334155" stroke-width="1.5"/>
+<text x="171" y="397.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Security and Systems</text>
+<text x="171" y="416.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Secure Coding · Defense</text>
+<rect x="505" y="365" width="300" height="85" rx="14" fill="#4c1d95" stroke="#334155" stroke-width="1.5"/>
+<text x="521" y="397.8" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">AI, Data, and Future</text>
+<text x="521" y="416.5" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">ML · Distributed Systems</text>
+<line x1="248" y1="132.5" x2="272" y2="132.5" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="488" y1="132.5" x2="512" y2="132.5" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="728" y1="132.5" x2="752" y2="132.5" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="248" y1="267.5" x2="272" y2="267.5" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="488" y1="267.5" x2="512" y2="267.5" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="728" y1="267.5" x2="752" y2="267.5" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="463" y1="407.5" x2="497" y2="407.5" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
