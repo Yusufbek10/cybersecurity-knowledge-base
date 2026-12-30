@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Windows and Active Directory Basics">
+<rect width="100%" height="100%" fill="#0b1220"/>
+<text x="32" y="42" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#e5e7eb">Windows and Active Directory Basics</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker></defs>
+<rect x="50" y="120" width="180" height="90" rx="14" fill="#1e3a8a" stroke="#334155" stroke-width="1.5"/>
+<text x="66" y="155.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">User</text>
+<text x="66" y="174.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">credentials · MFA</text>
+<rect x="290" y="120" width="180" height="90" rx="14" fill="#065f46" stroke="#334155" stroke-width="1.5"/>
+<text x="306" y="155.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Workstation</text>
+<text x="306" y="174.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Windows · logs</text>
+<rect x="530" y="120" width="180" height="90" rx="14" fill="#7c2d12" stroke="#334155" stroke-width="1.5"/>
+<text x="546" y="155.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Domain Controller</text>
+<text x="546" y="174.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">AD · Kerberos · DNS</text>
+<rect x="770" y="120" width="150" height="90" rx="14" fill="#581c87" stroke="#334155" stroke-width="1.5"/>
+<text x="786" y="155.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Resources</text>
+<text x="786" y="174.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">SMB · IIS · Apps</text>
+<rect x="290" y="300" width="420" height="90" rx="14" fill="#14532d" stroke="#334155" stroke-width="1.5"/>
+<text x="306" y="335.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Defender view</text>
+<text x="306" y="354.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Event IDs · GPO · patches · EDR</text>
+<line x1="238" y1="165.0" x2="282" y2="165.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="478" y1="165.0" x2="522" y2="165.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="718" y1="165.0" x2="762" y2="165.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

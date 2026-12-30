@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="Cybersecurity Knowledge Map">
+<rect width="100%" height="100%" fill="#0b1220"/>
+<text x="32" y="42" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#e5e7eb">Cybersecurity Knowledge Map</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker></defs>
+<rect x="40" y="90" width="190" height="90" rx="14" fill="#1e3a8a" stroke="#334155" stroke-width="1.5"/>
+<text x="56" y="125.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Foundations</text>
+<text x="56" y="144.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">CIA · Risk · Controls</text>
+<rect x="270" y="90" width="190" height="90" rx="14" fill="#065f46" stroke="#334155" stroke-width="1.5"/>
+<text x="286" y="125.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Systems</text>
+<text x="286" y="144.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Linux · Windows</text>
+<rect x="500" y="90" width="190" height="90" rx="14" fill="#7c2d12" stroke="#334155" stroke-width="1.5"/>
+<text x="516" y="125.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Networks</text>
+<text x="516" y="144.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">OSI · DNS · HTTP</text>
+<rect x="730" y="90" width="190" height="90" rx="14" fill="#581c87" stroke="#334155" stroke-width="1.5"/>
+<text x="746" y="125.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Web &amp; APIs</text>
+<text x="746" y="144.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">OWASP · Auth</text>
+<rect x="40" y="230" width="190" height="90" rx="14" fill="#7f1d1d" stroke="#334155" stroke-width="1.5"/>
+<text x="56" y="265.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Vulnerability Mgmt</text>
+<text x="56" y="284.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">CVE · CWE · CVSS</text>
+<rect x="270" y="230" width="190" height="90" rx="14" fill="#134e4a" stroke="#334155" stroke-width="1.5"/>
+<text x="286" y="265.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Bug Bounty</text>
+<text x="286" y="284.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Scope · Recon · Report</text>
+<rect x="500" y="230" width="190" height="90" rx="14" fill="#3f3f46" stroke="#334155" stroke-width="1.5"/>
+<text x="516" y="265.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Labs &amp; Tools</text>
+<text x="516" y="284.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Docker · HTB · THM</text>
+<rect x="730" y="230" width="190" height="90" rx="14" fill="#365314" stroke="#334155" stroke-width="1.5"/>
+<text x="746" y="265.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Defense &amp; SOC</text>
+<text x="746" y="284.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Logs · Hardening · IR</text>
+<rect x="155" y="390" width="260" height="90" rx="14" fill="#0c4a6e" stroke="#334155" stroke-width="1.5"/>
+<text x="171" y="425.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Cloud &amp; Data</text>
+<text x="171" y="444.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">IAM · Backups · Privacy</text>
+<rect x="545" y="390" width="260" height="90" rx="14" fill="#4c1d95" stroke="#334155" stroke-width="1.5"/>
+<text x="561" y="425.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Career &amp; Community</text>
+<text x="561" y="444.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Paths · Certs · Resources</text>
+<line x1="238" y1="135.0" x2="262" y2="135.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="468" y1="135.0" x2="492" y2="135.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="698" y1="135.0" x2="722" y2="135.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="238" y1="275.0" x2="262" y2="275.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="468" y1="275.0" x2="492" y2="275.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="698" y1="275.0" x2="722" y2="275.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="423" y1="435.0" x2="537" y2="435.0" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

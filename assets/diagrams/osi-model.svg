@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" role="img" aria-label="OSI and TCP/IP Mental Model">
+<rect width="100%" height="100%" fill="#0b1220"/>
+<text x="32" y="42" font-family="Segoe UI, Arial" font-size="26" font-weight="700" fill="#e5e7eb">OSI and TCP/IP Mental Model</text>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker></defs>
+<rect x="70" y="85" width="360" height="52" rx="14" fill="#1e3a8a" stroke="#334155" stroke-width="1.5"/>
+<text x="86" y="111.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">7 Application — HTTP, DNS, SSH</text>
+<rect x="70" y="145" width="360" height="52" rx="14" fill="#1d4ed8" stroke="#334155" stroke-width="1.5"/>
+<text x="86" y="171.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">6 Presentation — TLS, encoding</text>
+<rect x="70" y="205" width="360" height="52" rx="14" fill="#0e7490" stroke="#334155" stroke-width="1.5"/>
+<text x="86" y="231.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">5 Session — sessions, cookies</text>
+<rect x="70" y="265" width="360" height="52" rx="14" fill="#047857" stroke="#334155" stroke-width="1.5"/>
+<text x="86" y="291.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">4 Transport — TCP, UDP, ports</text>
+<rect x="70" y="325" width="360" height="52" rx="14" fill="#4d7c0f" stroke="#334155" stroke-width="1.5"/>
+<text x="86" y="351.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">3 Network — IP, routing, ICMP</text>
+<rect x="70" y="385" width="360" height="52" rx="14" fill="#a16207" stroke="#334155" stroke-width="1.5"/>
+<text x="86" y="411.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">2 Data Link — Ethernet, MAC, ARP</text>
+<rect x="70" y="445" width="360" height="52" rx="14" fill="#78350f" stroke="#334155" stroke-width="1.5"/>
+<text x="86" y="471.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">1 Physical — cables, radio, bits</text>
+<rect x="520" y="150" width="360" height="80" rx="14" fill="#334155" stroke="#334155" stroke-width="1.5"/>
+<text x="536" y="180.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Learn the packet path</text>
+<text x="536" y="199.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Browser → DNS → TCP/TLS → HTTP</text>
+<rect x="520" y="285" width="360" height="80" rx="14" fill="#14532d" stroke="#334155" stroke-width="1.5"/>
+<text x="536" y="315.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Defender view</text>
+<text x="536" y="334.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Logs, firewall, IDS, segmentation</text>
+<rect x="520" y="420" width="360" height="80" rx="14" fill="#7f1d1d" stroke="#334155" stroke-width="1.5"/>
+<text x="536" y="450.2" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Lab view</text>
+<text x="536" y="469.0" font-family="Segoe UI, Arial" font-size="15" font-weight="600" fill="#f8fafc">Wireshark + Nmap + local services</text>
+</svg>
