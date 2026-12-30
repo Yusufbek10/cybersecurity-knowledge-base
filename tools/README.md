@@ -8,6 +8,17 @@ Tools are only useful after understanding the system and legal boundaries. Do no
 - [Kali setup and safety](kali-setup.md)
 - [Windows security tools](windows-tools.md)
 - [Browser extensions](browser-extensions.md)
+- [SQLMap guide and Uzbek references](sqlmap/README.md)
+
+## Featured tool: SQLMap
+
+[SQLMap](sqlmap/README.md) automates SQL injection detection and exploitation in **authorized labs or scope only**. The knowledge base includes:
+
+- Full Uzbek SQLMap Essentials translation.
+- Full Uzbek options reference.
+- A safe lab workflow.
+- A grouped option map.
+- Defender detection, remediation, and reporting guidance.
 
 ## Tool categories
 

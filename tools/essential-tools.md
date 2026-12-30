@@ -20,6 +20,7 @@
 
 - [Burp Suite Community](https://portswigger.net/burp/communitydownload).
 - [OWASP ZAP](https://www.zaproxy.org/).
+- [SQLMap](https://sqlmap.org/) for authorized SQL-injection labs and assessments — see the [local SQLMap guide](sqlmap/README.md).
 - Browser DevTools.
 - [SecLists](https://github.com/danielmiessler/SecLists) wordlists.
 

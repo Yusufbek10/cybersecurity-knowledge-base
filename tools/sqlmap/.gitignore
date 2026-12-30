@@ -1,0 +1,9 @@
+# SQLMap/local assessment artifacts
+output/
+sessions/
+dump/
+*.log
+*.sqlite
+*.csv
+*.jsonl
+request-local.txt

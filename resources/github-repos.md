@@ -22,6 +22,7 @@ Star and review repositories before running their code. Some security tools are 
 
 - [zaproxy/zaproxy](https://github.com/zaproxy/zaproxy) — OWASP ZAP.
 - [ffuf/ffuf](https://github.com/ffuf/ffuf) — fast web fuzzer.
+- [sqlmapproject/sqlmap](https://github.com/sqlmapproject/sqlmap) — SQL injection automation for authorized labs and assessments; see the [local guide](../tools/sqlmap/README.md).
 - [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) — template-based scanning; use carefully and only with permission.
 - [aquasecurity/trivy](https://github.com/aquasecurity/trivy) — dependency/container/IaC scanning.
 - [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) — secret scanning.
