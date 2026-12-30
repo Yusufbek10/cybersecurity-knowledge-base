@@ -100,5 +100,5 @@ Enumeration should produce a map, not an exploit. Once an interesting endpoint i
 ## Related
 
 - [API enumeration](api-enumeration.md)
-- [Ffuf cheat sheet](../tools/cheat-sheets/html/05-Attacking-Web-Apps-with-Ffuf.html)
-- [Information gathering cheat sheet](../tools/cheat-sheets/html/04-Information-Gathering.html)
+- [Ffuf cheat sheet](../tools/cheat-sheets/english/ffuf-cheat-sheet.md)
+- [Information gathering cheat sheet](../tools/cheat-sheets/english/information-gathering-cheat-sheet.md)

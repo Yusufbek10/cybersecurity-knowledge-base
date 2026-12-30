@@ -71,4 +71,4 @@ ffuf -w wordlist.txt -u http://127.0.0.1/FUZZ -o result.json -of json
 cat result.json | jq -r '.results[].url'
 ```
 
-Full imported reference: [`cheat-sheets/html/05-Attacking-Web-Apps-with-Ffuf.html`](cheat-sheets/html/05-Attacking-Web-Apps-with-Ffuf.html) and [`cheat-sheets/pdf/Ffuf-Full-CheatSheet.pdf`](cheat-sheets/pdf/Ffuf-Full-CheatSheet.pdf).
+English companion: [Ffuf cheat sheet](cheat-sheets/english/ffuf-cheat-sheet.md).

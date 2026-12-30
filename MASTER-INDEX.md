@@ -3,8 +3,9 @@
 Auto-generated index of this knowledge base.
 
 
-## (root) (10)
+## (root) (11)
 
+- [Audit](AUDIT.md)
 - [Contributing](CONTRIBUTING.md)
 - [English](ENGLISH.md)
 - [Ethics](ETHICS.md)
@@ -552,10 +553,20 @@ Auto-generated index of this knowledge base.
 - [06 User Behavior](threat-hunting/06-user-behavior.md)
 - [Readme](threat-hunting/README.md)
 
-## tools (27)
+## tools (35)
 
 - [Browser Extensions](tools/browser-extensions.md)
 - [Burp Zap Guide](tools/burp-zap-guide.md)
+- [Bug Bounty Roadmap Cheat Sheet](tools/cheat-sheets/english/bug-bounty-roadmap-cheat-sheet.md)
+- [Command Injection Cheat Sheet](tools/cheat-sheets/english/command-injection-cheat-sheet.md)
+- [Ffuf Cheat Sheet](tools/cheat-sheets/english/ffuf-cheat-sheet.md)
+- [Information Gathering Cheat Sheet](tools/cheat-sheets/english/information-gathering-cheat-sheet.md)
+- [Javascript Deobfuscation Cheat Sheet](tools/cheat-sheets/english/javascript-deobfuscation-cheat-sheet.md)
+- [Login Brute Forcing Defense](tools/cheat-sheets/english/login-brute-forcing-defense.md)
+- [Nmap Cheat Sheet](tools/cheat-sheets/english/nmap-cheat-sheet.md)
+- [Sqli Cheat Sheet](tools/cheat-sheets/english/sqli-cheat-sheet.md)
+- [Using Web Proxies](tools/cheat-sheets/english/using-web-proxies.md)
+- [Xss Cheat Sheet](tools/cheat-sheets/english/xss-cheat-sheet.md)
 - [03 Using Web Proxies English](tools/cheat-sheets/english-companions/03-using-web-proxies-english.md)
 - [04 Information Gathering English](tools/cheat-sheets/english-companions/04-information-gathering-english.md)
 - [05 Ffuf English](tools/cheat-sheets/english-companions/05-ffuf-english.md)
@@ -578,16 +589,17 @@ Auto-generated index of this knowledge base.
 - [Options Map](tools/sqlmap/options-map.md)
 - [Readme](tools/sqlmap/README.md)
 - [Safe Workflow](tools/sqlmap/safe-workflow.md)
-- [Sqlmap Barcha Optionlar Uz](tools/sqlmap/SQLMap-Barcha-Optionlar-UZ.md)
-- [Sqlmap Essentials Uz Toliq](tools/sqlmap/SQLMap-Essentials-UZ-TOLIQ.md)
 - [Windows Tools](tools/windows-tools.md)
 
-## translations (4)
+## troubleshooting-lab (7)
 
-- [Readme](translations/README.md)
-- [Readme](translations/ru/README.md)
-- [Readme](translations/uz/README.md)
-- [Start Here](translations/uz/START-HERE.md)
+- [01 Linux Service Down](troubleshooting-lab/01-linux-service-down.md)
+- [02 Dns Failure](troubleshooting-lab/02-dns-failure.md)
+- [03 Firewall Block](troubleshooting-lab/03-firewall-block.md)
+- [04 Windows Logon Failures](troubleshooting-lab/04-windows-logon-failures.md)
+- [05 Web 500 Error](troubleshooting-lab/05-web-500-error.md)
+- [06 Cert Expired Lab](troubleshooting-lab/06-cert-expired-lab.md)
+- [Readme](troubleshooting-lab/README.md)
 
 ## vulnerabilities (15)
 

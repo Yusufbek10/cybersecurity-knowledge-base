@@ -1,8 +1,8 @@
 # SQLMap Option Map
 
-This is a learning map, not a complete reference. The complete imported option reference is:
+This is a learning map, not a complete reference. The companion map is:
 
-[`SQLMap-Barcha-Optionlar-UZ.md`](SQLMap-Barcha-Optionlar-UZ.md)
+[`README.md`](README.md)
 
 Always check the installed version:
 

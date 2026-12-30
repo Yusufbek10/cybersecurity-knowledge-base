@@ -54,4 +54,4 @@ xsltproc lab.xml -o lab.html
 - Avoid `-T5`, `--script dos/exploit/brute`, and all-port scans unless explicitly allowed.
 - Save output and document scope/timing.
 
-Full imported reference: [`cheat-sheets/html/Nmap-CheatSheet.html`](cheat-sheets/html/Nmap-CheatSheet.html) and [`cheat-sheets/pdf/Nmap-CheatSheet.pdf`](cheat-sheets/pdf/Nmap-CheatSheet.pdf).
+English companion: [Nmap cheat sheet](cheat-sheets/english/nmap-cheat-sheet.md).

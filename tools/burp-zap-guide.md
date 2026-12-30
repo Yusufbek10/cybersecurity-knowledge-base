@@ -41,4 +41,4 @@ Browser → Burp/ZAP proxy (127.0.0.1:8080) → Lab app
 4. Test authorization with a second test account.
 5. Document request/response.
 
-Imported reference: [`cheat-sheets/html/03-Using-Web-Proxies.html`](cheat-sheets/html/03-Using-Web-Proxies.html).
+English companion: [Using Web Proxies](cheat-sheets/english/using-web-proxies.md).

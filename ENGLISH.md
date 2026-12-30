@@ -1,21 +1,16 @@
-# English-First Repository Policy
+# English-Only Policy
 
-This knowledge base is maintained in **English** so learners worldwide can use it.
+This public repository is maintained in **English only**.
 
 ## Rules
 
-- New authored guides, indexes, templates, and navigation pages are written in English.
-- Code, commands, CVE IDs, and technical terms remain in their standard English forms.
-- Imported local references may retain their original language for provenance:
-  - SQLMap Uzbek references in [`tools/sqlmap/`](tools/sqlmap/).
-  - Uzbek/English cheat sheets in [`tools/cheat-sheets/`](tools/cheat-sheets/).
-- Every imported non-English document is linked from an English index and summarized in English.
-- Do not claim an imported document is an official translation unless its header says so.
+- All authored guides, indexes, templates, scripts comments, and diagrams in this repository are in English.
+- Non-English source materials that were previously imported (Uzbek SQLMap/cheat-sheet originals and translation pages) were moved to a private local archive outside this repository on 2026-12-30.
+- Topics formerly covered by those originals are covered here by original English companions and guides:
+  - SQLMap: [`tools/sqlmap/`](tools/sqlmap/)
+  - Web proxies, recon, Ffuf, JavaScript, XSS, SQLi, Nmap, command injection, login defense: [`tools/cheat-sheets/english/`](tools/cheat-sheets/english/)
+- Do not add non-English pages to this public repository. If a translation is needed later, discuss it first; the canonical version remains English.
 
-## Why originals are retained
+## Verification
 
-The imported SQLMap and cheat-sheet files are the user's study copies. Retaining them preserves formulas, examples, and Uzbek explanations for local learners, while English companion pages provide the canonical learning path.
-
-## Adding translations
-
-Future translations should live under [`translations/`](translations/) and link back to the English canonical page.
+Run the audit described in [`AUDIT.md`](AUDIT.md) to list file counts, link checks, and language signals.

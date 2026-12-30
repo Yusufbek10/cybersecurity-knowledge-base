@@ -1,6 +1,6 @@
 # Burp Suite and ZAP Mastery
 
-Manual proxy workflow for labs and authorized scope. Pair with [cheat sheet](../tools/cheat-sheets/html/03-Using-Web-Proxies.html).
+Manual proxy workflow for labs and authorized scope. Pair with [cheat sheet](../tools/cheat-sheets/english-companions/03-using-web-proxies-english.md).
 
 - [Proxy Setup and Scope Safety](01-proxy-setup.md)
 - [Intercept and Repeater Workflow](02-intercept-repeater.md)

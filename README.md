@@ -14,6 +14,7 @@ Original repository tagline preserved from the first commit:
 
 - **[Mega Path](MEGA-PATH.md)** — walk the entire repo in order, Stage 0 → Stage 8.
 - **[Master Index](MASTER-INDEX.md)** — every Markdown page grouped by folder.
+- **[Audit](AUDIT.md)** — general file/language/link check report (English-only verification).
 
 ## Start here
 
@@ -91,7 +92,8 @@ cybersecurity-knowledge-base/
 ├── ctf-deep/                  # CTF category deep tracks
 ├── crypto-challenges/         # beginner crypto/CTF workbook with samples
 ├── osint-workbook/            # public-source exercises on example/lab domains
-└── project-builds/            # step-by-step builds with test skeletons
+├── project-builds/            # step-by-step builds with test skeletons
+└── troubleshooting-lab/       # scenario troubleshooting exercises
 ├── cloud-security/            # AWS/Azure/GCP and container security starters
 ├── mobile-security/           # mobile app security starter
 ├── iot-security/              # IoT/embedded security starter

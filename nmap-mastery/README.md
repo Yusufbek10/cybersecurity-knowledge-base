@@ -11,4 +11,4 @@ Deep workflow beyond the cheat sheet. Lab/authorized networks only.
 - [From Scan to Inventory Report](07-inventory-to-report.md)
 - [Defending Against Scans](08-nmap-defense.md)
 
-Imported reference: [Nmap Cheat Sheet HTML](../tools/cheat-sheets/html/Nmap-CheatSheet.html) · [PDF](../tools/cheat-sheets/pdf/Nmap-CheatSheet.pdf)
+English reference: [Nmap cheat sheet](../tools/cheat-sheets/english/nmap-cheat-sheet.md)

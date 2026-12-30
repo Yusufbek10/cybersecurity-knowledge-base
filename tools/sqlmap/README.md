@@ -11,26 +11,18 @@ SQLMap is an open-source penetration-testing tool written in Python. It automate
 - Usage wiki: <https://github.com/sqlmapproject/sqlmap/wiki/Usage>
 - Installed help: `sqlmap -hh`
 
-The imported Uzbek references in this folder were provided as local Markdown files. Their original attribution and examples remain inside the documents. Option names can change between SQLMap versions, so verify with `sqlmap -hh` for your installed version.
+Option names can change between SQLMap versions, so verify with `sqlmap -hh` for your installed version.
 
 ## Files in this folder
 
 | File | Contents |
 |---|---|
-| [`SQLMap-Essentials-UZ-TOLIQ.md`](SQLMap-Essentials-UZ-TOLIQ.md) | Full Uzbek SQLMap Essentials guide: installation, injection types, workflow, examples, and lab-style explanations. |
-| [`SQLMap-Barcha-Optionlar-UZ.md`](SQLMap-Barcha-Optionlar-UZ.md) | Uzbek reference for SQLMap options and switches with examples. |
+| [`safe-workflow.md`](safe-workflow.md) | English SQLMap essentials: installation, injection types (BEUSTQ), workflow, and lab examples. See safe-workflow.md. |
+| [`options-map.md`](options-map.md) | Uzbek reference for SQLMap options and switches with examples. |
 | [`safe-workflow.md`](safe-workflow.md) | Safe, minimal, authorized-lab workflow and request-file method. |
 | [`options-map.md`](options-map.md) | Grouped map of the most important option families. |
 | [`defense-and-reporting.md`](defense-and-reporting.md) | Detection, remediation, and report-writing guidance. |
 
-## Uzbek summary / Qisqacha
-
-Ushbu papkada SQLMap bo'yicha ikkita to'liq o'zbekcha qo'llanma bor:
-
-1. **SQLMap Essentials** — SQLi turlari, o'rnatish, asosiy ish oqimi va misollar.
-2. **Barcha optionlar** — SQLMap kalitlari va ularning vazifalari.
-
-SQLMap'dan faqat **o'z labingiz**, ruxsat berilgan CTF/HTB muhitlari yoki bug-bounty dasturi scope'idagi nishonlarda foydalaning. Ruxsatsiz saytlarga qarshi ishlatmang.
 
 ## Install
 
