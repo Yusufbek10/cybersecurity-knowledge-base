@@ -1,0 +1,15 @@
+title: SSH Password Brute Force Followed by Possible Success
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    message|contains:
+      - 'Failed password'
+  timeframe: 10m
+  condition: count() by source_ip >= 20
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1078
+note: Original starter rule for lab logs. Tune threshold to your baseline.

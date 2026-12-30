@@ -1,0 +1,15 @@
+title: Web Server Executing Uploaded Script (Lab Pattern)
+logsource:
+  product: linux
+  service: auditd
+detection:
+  selection:
+    exe|endswith:
+      - '/php'
+      - '/python3'
+      - '/bash'
+    comm|contains:
+      - 'www-data'
+  condition: selection
+level: high
+note: Starter pattern only. Web servers should rarely spawn shells in production.

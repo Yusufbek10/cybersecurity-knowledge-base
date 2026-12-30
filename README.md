@@ -64,6 +64,17 @@ cybersecurity-knowledge-base/
 ├── reverse-engineering/       # safe RE intro on own/CTF binaries
 ├── password-lab/              # password math/hashing defense (own hashes only)
 ├── wireless-security/         # own-network wireless concepts/hardening
+├── burp-zap-mastery/          # proxy workflow for labs
+├── nmap-mastery/              # scan workflow, parsing, service families
+├── metasploit-lab-concepts/   # framework anatomy + detection (lab concepts)
+├── threat-hunting/            # hypotheses + starter detection rules (YAML)
+├── secure-coding/             # vulnerable→fixed code pairs by language
+├── security-architecture/     # STRIDE, zero trust, secure SDLC, ADRs
+├── purple-team/               # red/blue lab exercises + scorecard
+├── osint-automation/          # safe Python OSINT inventory patterns
+├── ot-ics-security/           # Purdue model + OT segmentation
+├── blockchain-security/       # wallet/contract audit checklist basics
+└── privacy-engineering/       # data maps, retention, log redaction
 ├── cloud-security/            # AWS/Azure/GCP and container security starters
 ├── mobile-security/           # mobile app security starter
 ├── iot-security/              # IoT/embedded security starter

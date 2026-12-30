@@ -1,0 +1,17 @@
+title: PowerShell Encoded Command in Lab Logs
+logsource:
+  product: windows
+  service: powershell
+detection:
+  selection:
+    EventID: 4104
+    ScriptBlockText|contains:
+      - 'FromBase64String'
+      - 'Invoke-Expression'
+      - 'IEX'
+  condition: selection
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+note: Encoded commands can be legitimate installer behavior. Correlate with user/process/network context.

@@ -1,0 +1,15 @@
+title: New Local Administrator or Privileged Group Change
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4720
+      - 4732
+  condition: selection
+level: high
+tags:
+  - attack.t1136.001
+  - attack.t1098
+note: Correlate with change tickets and admin workstations.
