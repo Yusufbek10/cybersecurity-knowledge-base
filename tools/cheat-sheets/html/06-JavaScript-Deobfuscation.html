@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Deobfuscation — To'liq Cheat Sheet</title>
+<style>
+:root{
+  --bg:#0b0e14; --panel:#131826; --panel2:#0f1420; --border:#232a3d;
+  --text:#dbe2ef; --muted:#8a94ac; --accent:#4fd1c5; --accent2:#7c9cff;
+  --warn:#f0b429; --danger:#ff6b6b; --ok:#6bdc8f; --code:#0d1117;
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  margin:0; line-height:1.6;
+}
+header{
+  position:sticky; top:0; z-index:100; background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border-bottom:1px solid var(--border); padding:18px 24px;
+}
+header h1{margin:0 0 4px 0; font-size:26px; color:var(--accent);}
+header p{margin:0; color:var(--muted); font-size:14px;}
+.bar{
+  position:sticky; top:78px; z-index:99; background:var(--panel2); border-bottom:1px solid var(--border);
+  padding:10px 24px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+}
+#search{
+  flex:1; min-width:200px; background:var(--code); border:1px solid var(--border); color:var(--text);
+  padding:9px 14px; border-radius:8px; font-size:14px; outline:none;
+}
+#search:focus{border-color:var(--accent);}
+.btn{
+  background:var(--panel); border:1px solid var(--border); color:var(--text); padding:9px 14px;
+  border-radius:8px; cursor:pointer; font-size:13px; transition:.15s;
+}
+.btn:hover{border-color:var(--accent); color:var(--accent);}
+nav.toc{
+  position:sticky; top:138px; z-index:98; background:var(--bg); border-bottom:1px solid var(--border);
+  padding:10px 24px; display:flex; gap:8px; flex-wrap:wrap; font-size:12.5px;
+}
+nav.toc a{
+  color:var(--muted); text-decoration:none; padding:5px 10px; border:1px solid var(--border);
+  border-radius:20px; white-space:nowrap;
+}
+nav.toc a:hover{color:var(--accent); border-color:var(--accent);}
+main{max-width:1150px; margin:0 auto; padding:24px;}
+.card{
+  background:var(--panel); border:1px solid var(--border); border-radius:12px; margin-bottom:16px;
+  overflow:hidden;
+}
+.card summary{
+  cursor:pointer; padding:16px 20px; font-size:17px; font-weight:600; list-style:none;
+  display:flex; align-items:center; gap:10px; user-select:none;
+}
+.card summary::-webkit-details-marker{display:none;}
+.card summary:before{
+  content:"▸"; color:var(--accent); transition:.2s; display:inline-block;
+}
+.card[open] summary:before{transform:rotate(90deg);}
+.card .num{color:var(--accent2); font-weight:700;}
+.cardbody{padding:0 20px 20px 20px;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px;}
+th,td{border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--panel2); color:var(--accent);}
+tr:nth-child(even){background:rgba(255,255,255,.015);}
+.codebox{
+  position:relative; background:var(--code); border:1px solid var(--border); border-radius:8px;
+  margin:12px 0;
+}
+.codebox pre{
+  margin:0; padding:14px 46px 14px 14px; overflow-x:auto; font-family:'Consolas','Cascadia Code',monospace;
+  font-size:13px; color:#c9d1d9; white-space:pre-wrap; word-break:break-word;
+}
+.cp{
+  position:absolute; top:8px; right:8px; background:var(--panel); border:1px solid var(--border);
+  color:var(--muted); padding:4px 8px; border-radius:6px; cursor:pointer; font-size:11px;
+}
+.cp:hover{color:var(--accent); border-color:var(--accent);}
+.warn,.tip,.info{
+  padding:12px 16px; border-radius:8px; margin:12px 0; font-size:13.5px; border-left:4px solid;
+}
+.warn{background:rgba(255,107,107,.08); border-color:var(--danger);}
+.tip{background:rgba(107,220,143,.08); border-color:var(--ok);}
+.info{background:rgba(124,156,255,.08); border-color:var(--accent2);}
+.toast{
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+  background:var(--accent); color:#06231f; padding:10px 20px; border-radius:8px; font-weight:600;
+  transition:.25s; pointer-events:none; z-index:999;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.hidden{display:none !important;}
+footer{text-align:center; color:var(--muted); padding:30px; font-size:13px;}
+a{color:var(--accent2);}
+code{background:var(--code); padding:2px 6px; border-radius:4px; font-size:.92em; color:#f0b429;}
+ul,ol{padding-left:22px;}
+li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+<header>
+<h1>🧩 JavaScript Deobfuscation — To'liq Cheat Sheet</h1>
+<p>Kod obfuskatsiyasi, minify/pack/encrypt usullari, deobfuskatsiya vositalari, kod tahlili, Base64/Hex/Rot13 dekodlash. HTB "JavaScript Deobfuscation" moduli asosida.</p>
+</header>
+
+<div class="bar">
+  <input id="search" type="text" placeholder="🔍 Qidirish: masalan 'packer', 'base64', 'unpacker', 'eval', 'XMLHttpRequest'...">
+  <button class="btn" onclick="openAll()">Hammasini ochish</button>
+  <button class="btn" onclick="closeAll()">Hammasini yopish</button>
+</div>
+
+<nav class="toc">
+  <a href="#s1">1. Kirish</a>
+  <a href="#s2">2. Manba kod topish</a>
+  <a href="#s3">3. Obfuskatsiya nima</a>
+  <a href="#s4">4. Minify</a>
+  <a href="#s5">5. Packing</a>
+  <a href="#s6">6. Kuchli obfuskatsiya</a>
+  <a href="#s7">7. JJ/AA Encode</a>
+  <a href="#s8">8. Beautify</a>
+  <a href="#s9">9. Deobfuskatsiya vositalari</a>
+  <a href="#s10">10. Kod tahlili</a>
+  <a href="#s11">11. HTTP so'rovlari (cURL)</a>
+  <a href="#s12">12. Base64</a>
+  <a href="#s13">13. Hex</a>
+  <a href="#s14">14. Rot13/Caesar</a>
+  <a href="#s15">15. Boshqa kodlashlar</a>
+  <a href="#s16">16. Pentest retseptlari</a>
+  <a href="#s17">17. Manbalar</a>
+</nav>
+
+<main>
+
+<details class="card" id="s1" open>
+<summary><span class="num">1.</span> Kirish — nega deobfuskatsiya kerak?</summary>
+<div class="cardbody">
+<p>Zamonaviy saytlar funksionallikni amalga oshirish uchun <b>JavaScript</b>'dan foydalanadi (HTML — tuzilma, CSS — dizayn, JS — mantiq). JS kod <b>client-side</b>'da ishlaydi — ya'ni foydalanuvchi brauzeriga to'liq ochiq tarzda yuboriladi (PHP/Python kabi server-side tillardan farqli).</p>
+<p>Shu sababli dasturchilar (va ko'pincha zararli dastur mualliflari) o'z JS kodini <b>obfuskatsiya</b> qiladi — funksionallikni yashirish, reverse-engineering'ni qiyinlashtirish yoki IDS/IPS tizimlaridan yashirish uchun. Pentester/bug-bounty hunter sifatida bizning vazifamiz — bunday kodni o'qib, uning haqiqiy vazifasini tushunish va undagi zaifliklarni (masalan, chop etilmagan/test funksiyalarni) topish.</p>
+<div class="info">ℹ️ Modulda ko'rib chiqiladigan mavzular: JS kodni manba kodida topish, obfuskatsiya turlari, deobfuskatsiya usullari, kodlangan (encoded) xabarlarni dekodlash, asosiy kod tahlili va HTTP so'rovlarni qo'lda takrorlash.</p>
+</div>
+</details>
+
+<details class="card" id="s2">
+<summary><span class="num">2.</span> Manba kodni topish (HTML/CSS/JS)</summary>
+<div class="cardbody">
+<p><b>HTML manba kodini ko'rish:</b> <code>CTRL+U</code> — sahifaning to'liq HTML manba kodini ochadi.</p>
+<p><b>CSS joylashuvi:</b> ichki (<code>&lt;style&gt;</code> teg ichida) yoki tashqi fayl orqali:</p>
+<div class="codebox"><button class="cp">Copy</button><pre>&lt;head&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</pre></div>
+<p><b>JavaScript joylashuvi:</b> xuddi shunday — ichki <code>&lt;script&gt;...&lt;/script&gt;</code> yoki tashqi <code>.js</code> fayl orqali:</p>
+<div class="codebox"><button class="cp">Copy</button><pre>&lt;script src="secret.js"&gt;&lt;/script&gt;</pre></div>
+<div class="tip">💡 Tashqi <code>.js</code> faylga havolani bosib, to'g'ridan-to'g'ri script mazmunini ko'rish mumkin. Ko'pincha bu yerda <code>eval(function(p,a,c,k,e,d){...})</code> kabi tushunarsiz kod ko'rinadi — bu obfuskatsiya qilingan kod belgisi.</div>
+</div>
+</details>
+
+<details class="card" id="s3">
+<summary><span class="num">3.</span> Code Obfuscation nima?</summary>
+<div class="cardbody">
+<p><b>Obfuskatsiya</b> — skriptni odam uchun o'qishni qiyinlashtiradigan, lekin texnik jihatdan bir xil ishlashni davom ettiradigan texnika (ishlash tezligi biroz pasayishi mumkin). Odatda avtomatik vosita orqali amalga oshiriladi: kod so'z/belgilar lug'atiga aylantiriladi, so'ng bajarilish vaqtida shu lug'atga murojaat qilib asl kod qayta tiklanadi.</p>
+<table>
+<tr><th>Sabab</th><th>Tavsif</th></tr>
+<tr><td>Intellektual mulkni himoya qilish</td><td>Kodni nusxalash/qayta foydalanishni qiyinlashtirish</td></tr>
+<tr><td>"Xavfsizlik" qatlami</td><td>Autentifikatsiya/shifrlash mantiqini yashirish (⚠️ tavsiya etilmaydi — client-side bunday mantiq doim ochiq)</td></tr>
+<tr><td>Zararli faoliyat</td><td>IDS/IPS va xavfsizlik vositalaridan yashirinish uchun (eng keng tarqalgan sabab)</td></tr>
+</table>
+<div class="warn">⚠️ Client-side'da autentifikatsiya yoki shifrlash mantiqini amalga oshirish xavfsiz emas — kod har doim foydalanuvchiga to'liq ochiq, obfuskatsiya uni faqat sekinlashtiradi, lekin himoya qilmaydi.</div>
+</div>
+</details>
+
+<details class="card" id="s4">
+<summary><span class="num">4.</span> Minification (kodni ixchamlashtirish)</summary>
+<div class="cardbody">
+<p><b>Minify</b> — butun kodni bitta (ko'pincha juda uzun) qatorga joylashtirish. O'qishni qiyinlashtiradi, lekin asl mantiqni yashirmaydi — faqat bo'shliq/formatlashni olib tashlaydi. Uzun kodlar uchun samaraliroq.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>// Asl kod
+function log() {
+  console.log('HTB JavaScript Deobfuscation Module');
+}
+
+// Minify qilingan
+function log(){console.log("HTB JavaScript Deobfuscation Module")}</pre></div>
+<div class="info">ℹ️ Minifikatsiya qilish vositasi: <a href="https://javascript-minifier.com/" target="_blank">javascript-minifier.com</a>. Odatda minify qilingan fayllar <code>.min.js</code> kengaytmasi bilan saqlanadi. Minifikatsiya faqat JS'ga xos emas — boshqa tillarga ham qo'llanadi.</div>
+</div>
+</details>
+
+<details class="card" id="s5">
+<summary><span class="num">5.</span> Packing — eng keng tarqalgan obfuskatsiya</summary>
+<div class="cardbody">
+<p><b>Packer</b> — kodning barcha so'z/belgilarini lug'at/ro'yxatga aylantirib, bajarilish vaqtida <code>(p,a,c,k,e,d)</code> nomli funksiya orqali asl kodni qayta quradigan obfuskatsiya turi. Tanib olish belgisi: boshlang'ich funksiyaning aynan <b>oltita argumenti</b> — <code>function(p,a,c,k,e,d)</code>.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>eval(function(p,a,c,k,e,d){e=function(c){return c};if(!''.replace(/^/,String)){while(c--){d[c]=k[c]||c}k=
+[function(e){return d[e]}];e=function(){return'\\w+'};c=1};while(c--){if(k[c]){p=p.replace(new
+RegExp('\\b'+e(c)+'\\b','g'),k[c])}}return p}('5.4(\'3 2 1 0\');',6,6,
+'Module|Deobfuscation|JavaScript|HTB|log|console'.split('|'),0,{}))</pre></div>
+<div class="tip">💡 Packer kodining asl satrlari (masalan <code>Module|Deobfuscation|JavaScript|HTB|log|console</code>) ko'pincha <b>ochiq matnda</b> ko'rinadi — bu funksionallikni taxmin qilishga yordam beradi. Ammo to'liq tushunish uchun unpack qilish kerak (9-bo'lim).</div>
+<p>Vosita: <a href="https://beautifytools.com/javascript-obfuscator.php" target="_blank">BeautifyTools JavaScript Obfuscator</a> (packer uslubidagi obfuskatsiyani hosil qiladi).</p>
+</div>
+</details>
+
+<details class="card" id="s6">
+<summary><span class="num">6.</span> Kuchli (Advanced) obfuskatsiya — obfuscator.io</summary>
+<div class="cardbody">
+<p>Packer kodning asl satrlarini ochiq qoldiradi — bu kamchilik. Kuchliroq vositalar (masalan <a href="https://obfuscator.io" target="_blank">obfuscator.io</a>) barcha satrlarni <b>Base64</b> (yoki boshqa usul) bilan kodlab, hech qanday ochiq iz qoldirmaydi.</p>
+<table>
+<tr><th>Sozlama</th><th>Vazifasi</th></tr>
+<tr><td>String Array</td><td>Barcha satrlarni massivga chiqaradi</td></tr>
+<tr><td>Rotate String Array</td><td>Massiv elementlarini aylantiradi (tartibni chalkashtiradi)</td></tr>
+<tr><td>Shuffle String Array</td><td>Massivni random tartibga keltiradi</td></tr>
+<tr><td>String Array Encoding → Base64</td><td>Har bir satrni Base64 bilan qo'shimcha kodlaydi</td></tr>
+<tr><td>Self Defending</td><td>Kodni formatlash/debug qilishga urinilganda ishlamay qoladigan himoya qo'shadi</td></tr>
+<tr><td>Debug Protection</td><td>DevTools ochiq bo'lsa, bajarilishni to'xtatadigan tuzoq qo'yadi</td></tr>
+</table>
+<div class="warn">⚠️ "Self Defending" va "Debug Protection" yoqilgan bo'lsa, brauzer konsolida kodni qadam-baqadam debug qilish qiyinlashadi (cheksiz <code>debugger;</code> breakpointlari). Bunday holatda static (statik) tahlil — kodni faylga saqlab, offline o'qish — ko'proq foyda beradi.</div>
+</div>
+</details>
+
+<details class="card" id="s7">
+<summary><span class="num">7.</span> JJ Encode / AA Encode va boshqa ekzotik usullar</summary>
+<div class="cardbody">
+<p>Ba'zi obfuskatorlar kodni faqat bir nechta maxsus belgilardan (<code>[]()!+</code> kabi) iborat qiladi — bunga <b>JJEncode</b> va <b>AAEncode</b> misol bo'la oladi. Bunday kod juda uzun va tushunarsiz ko'rinadi, lekin baribir to'liq bajariladigan JavaScript hisoblanadi.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>[][(![]+[])[+[]]+([![]]+[][[]])[+!+[]+[+[]]]+(![]+[])[!+[]+!+[]]+(!![]+[])
+[+[]]+(!![]+[])[!+[]+!+[]+!+[]]+(!![]+[])[+!+[]]][([][(![]+[])[+[]]+
+([![]]+[][[]])[+!+[]+[+[]]]+(![]+[])[!+[]+!+[]]+(!![]+[])[+[]]+(!![]+[])
+[!+[]+!+[]+!+[]]+(!![]+[])[+!+[]]]+[])[!+[]+!+[]+!+[]]+... /* juda uzun davomi */</pre></div>
+<div class="warn">⚠️ JJEncode/AAEncode kodlarining bajarilishi va kompilyatsiyasi juda sekin bo'ladi (performance og'ir). Ko'pincha web-filtrlarni chetlab o'tish uchun ishlatiladi — zararli skriptlarda ko'proq uchraydi, oddiy loyihalarda kamroq.</div>
+<p>Tanib olish uchun belgi: kodda deyarli faqat <code>[ ] ( ) ! + </code> belgilari bor va harf/raqam ko'rinmaydi.</p>
+</div>
+</details>
+
+<details class="card" id="s8">
+<summary><span class="num">8.</span> Beautify (formatlash)</summary>
+<div class="cardbody">
+<p>Obfuskatsiya qilingan kod ko'pincha <b>minified</b> (bitta qatorda) bo'ladi. Deobfuskatsiyadan oldin, kodni o'qilishi mumkin bo'lgan formatga keltirish (beautify/pretty-print) foydali birinchi qadam.</p>
+<table>
+<tr><th>Usul</th><th>Qanday</th></tr>
+<tr><td>Firefox DevTools</td><td><code>CTRL+SHIFT+Z</code> — Debugger panelini ochadi, script tanlanadi, pastdagi <code>{ }</code> (Pretty Print) tugmasi bosiladi</td></tr>
+<tr><td>Chrome DevTools</td><td><code>F12</code> → Sources tab → skript tanlanadi → pastdagi <code>{ }</code> tugmasi</td></tr>
+<tr><td><a href="https://prettier.io/playground/" target="_blank">Prettier</a></td><td>Onlayn kod formatlovchi (ko'p tillarni qo'llab-quvvatlaydi)</td></tr>
+<tr><td><a href="https://beautifier.io/" target="_blank">Beautifier.io</a></td><td>JS/HTML/CSS onlayn beautifier</td></tr>
+</table>
+<div class="warn">⚠️ Beautify qilish faqat formatni to'g'rilaydi — obfuskatsiya (packer/encoder) mantiqini ochmaydi. Kod hali ham tushunarsiz bo'lishi mumkin — bu holatda haqiqiy <b>deobfuskatsiya</b> vositasi kerak bo'ladi (9-bo'lim).</div>
+</div>
+</details>
+
+<details class="card" id="s9">
+<summary><span class="num">9.</span> Deobfuskatsiya vositalari va qo'lda Reverse Engineering</summary>
+<div class="cardbody">
+<p>Packer uslubidagi obfuskatsiyani ochish uchun eng qulay vosita — <a href="https://matthewfl.com/unPacker.html" target="_blank">UnPacker</a> (<code>UnPack</code> tugmasi bilan asl kodni qayta tiklaydi).</p>
+<div class="codebox"><button class="cp">Copy</button><pre># Oldin (packed, minified):
+eval(function (p, a, c, k, e, d) { e = function (c) { return c.toString(36) };
+...SNIP... }('g 4(){0 5="6{7!}";0 1=8 a();0 2="/9.c";1.d("e",2,f);1.b(3)}', 17, 17,
+'var|xhr|url|null|generateSerial|flag|HTB|flag|new|serial|XMLHttpRequest|send|php|open|POST|true|function'.split('|'), 0, {}))
+
+# UnPacker orqali keyin (deobfuscated):
+function generateSerial() {
+  var xhr = new XMLHttpRequest;
+  var url = "/serial.php";
+  xhr.open("POST", url, true);
+  xhr.send(null);
+};</pre></div>
+<div class="tip">💡 Muqobil (qo'lda) usul: <code>eval(...)</code> funksiyasini bajarmasdan, uning ichidagi <code>return p</code> qiymatini <code>console.log(p)</code> bilan chop etish — bu asl kodni xavfsiz tarzda (bajarilmasdan) ochib beradi. <code>eval</code>ni <code>console.log</code>'ga almashtirib JSConsole'da ishlatish — amaliy "unpack" usuli.</div>
+<div class="warn">⚠️ Custom (o'z-o'zidan yozilgan) obfuskatorlar yoki kuchli qatlamli (obfuscator.io kabi) kod uchun avtomatik vositalar yetarli bo'lmasligi mumkin — bunday holatlarda qo'lda reverse engineering kerak bo'ladi: har bir funksiya/massivni qadam-baqadam o'qib, nima qilayotganini aniqlash. Bu chuqurroq mavzu — HTB "Secure Coding 101" modulida batafsilroq yoritilgan.</div>
+<p><b>Boshqa foydali vositalar:</b></p>
+<ul>
+<li><a href="https://lelinhtinh.github.io/de4js/" target="_blank">de4js</a> — bir nechta obfuskatsiya uslubini (packer, obfuscator.io, jjencode) aniqlab ochadi</li>
+<li><a href="https://jsnice.org/" target="_blank">JSNice</a> — minified/qisqartirilgan o'zgaruvchi nomlarini taxmin qilib qayta tiklaydi</li>
+<li>Browser DevTools → <b>Sources</b> panel → <code>debugger;</code> breakpoint qo'yib qadam-baqadam bajarish (step-through)</li>
+</ul>
+</div>
+</details>
+
+<details class="card" id="s10">
+<summary><span class="num">10.</span> Deobfuskatsiya qilingan kodni tahlil qilish</summary>
+<div class="cardbody">
+<p>Kod deobfuskatsiya qilingach, navbat — uni satr-satr o'qib, vazifasini tushunish.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>'use strict';
+function generateSerial() {
+  var xhr = new XMLHttpRequest;
+  var url = "/serial.php";
+  xhr.open("POST", url, true);
+  xhr.send(null);
+};</pre></div>
+<table>
+<tr><th>Kod elementi</th><th>Vazifasi (Google orqali aniqlanadi)</th></tr>
+<tr><td><code>new XMLHttpRequest</code></td><td>Web (AJAX) so'rovlarini boshqaruvchi JS obyekti</td></tr>
+<tr><td><code>var url = "/serial.php"</code></td><td>Domen ko'rsatilmagan — joriy domendagi endpoint</td></tr>
+<tr><td><code>xhr.open("POST", url, true)</code></td><td>So'rov metodi (POST) va URL'ni belgilaydi (3-param — asinxron)</td></tr>
+<tr><td><code>xhr.send(null)</code></td><td>So'rovni jo'natadi — bu yerda hech qanday POST-data yuborilmayapti</td></tr>
+</table>
+<p>Xulosa: <code>generateSerial()</code> funksiyasi oddiygina <code>/serial.php</code>'ga bo'sh <b>POST</b> so'rov yuboradi. Agar sahifada bunday funksiyani chaqiradigan tugma/element ko'rinmasa — bu <b>chop etilmagan (unreleased) funksionallik</b> bo'lishi mumkin, demak server-side'da hali test qilinmagan/yashirin endpoint bor degani.</p>
+<div class="tip">💡 Bunday "unutilgan" yoki ishlatilmayotgan JS funksiyalarni topish — bug bounty'da qimmatli: ular ko'pincha kam test qilingan bo'ladi va zaifliklarga ega bo'lishi mumkin (auth bypass, IDOR, debug endpointlar va h.k.).</div>
+</div>
+</details>
+
+<details class="card" id="s11">
+<summary><span class="num">11.</span> Funksiyani takrorlash — cURL bilan HTTP so'rovlar</summary>
+<div class="cardbody">
+<p>Kod tahlilidan topilgan funksiyani qo'lda takrorlash uchun <b>cURL</b> dan foydalaniladi (to'liq ma'lumot: Web Requests cheat sheet).</p>
+<div class="codebox"><button class="cp">Copy</button><pre># Oddiy GET so'rov
+curl http://SERVER_IP:PORT/
+
+# POST so'rov (-X POST, -s jim rejim uchun)
+curl -s http://SERVER_IP:PORT/ -X POST
+
+# POST so'rov data bilan
+curl -s http://SERVER_IP:PORT/ -X POST -d "param1=sample"
+
+# Aniq endpointga POST (generateSerial() funksiyasini takrorlash)
+curl http://SERVER_IP:PORT/serial.php -X POST -d "param1=sample"</pre></div>
+<div class="info">ℹ️ <code>-s</code> flagi — ortiqcha progress-bar chiqishini kamaytiradi (silent mode). <code>-d</code> — POST body ma'lumotlarini belgilaydi (<code>key=value</code> formatida, bir nechtasini <code>&</code> bilan ajratish mumkin).</div>
+<p>Natijada server kutilmagan javob (masalan, kodlangan matn) qaytarishi mumkin — bu holatda <b>dekodlash</b> kerak bo'ladi (keyingi bo'limlar).</p>
+</div>
+</details>
+
+<details class="card" id="s12">
+<summary><span class="num">12.</span> Base64 — kodlash/dekodlash</summary>
+<div class="cardbody">
+<p><b>Base64</b> — har qanday kiritmani (hatto binary'ni) faqat alifbo-raqamli belgilar + <code>+</code> va <code>/</code> bilan ifodalaydi. Maxsus belgilarni kamaytirish uchun ishlatiladi.</p>
+<p><b>Tanib olish belgisi:</b> faqat alifbo-raqamli belgilar + ba'zan <code>=</code> bilan to'ldirilgan (padding). Uzunligi har doim <b>4 ga karrali</b> bo'ladi.</p>
+<div class="codebox"><button class="cp">Copy</button><pre># Encode
+echo https://www.hackthebox.eu/ | base64
+# aHR0cHM6Ly93d3cuaGFja3RoZWJveC5ldS8K
+
+# Decode
+echo aHR0cHM6Ly93d3cuaGFja3RoZWJveC5ldS8K | base64 -d
+# https://www.hackthebox.eu/</pre></div>
+<div class="tip">💡 Online muqobil: CyberChef ("From Base64" / "To Base64" recipe), yoki brauzer konsolida <code>btoa("matn")</code> / <code>atob("kodlangan")</code>.</div>
+</div>
+</details>
+
+<details class="card" id="s13">
+<summary><span class="num">13.</span> Hex encoding</summary>
+<div class="cardbody">
+<p>Har bir belgi o'zining ASCII jadvalidagi <b>hex</b> (16-sanoq) qiymati bilan ifodalanadi (masalan <code>a</code> → <code>61</code>, <code>b</code> → <code>62</code>). To'liq ASCII jadvali: <code>man ascii</code>.</p>
+<p><b>Tanib olish belgisi:</b> faqat <code>0-9</code> va <code>a-f</code> belgilaridan iborat (16 xil belgi).</p>
+<div class="codebox"><button class="cp">Copy</button><pre># Encode
+echo https://www.hackthebox.eu/ | xxd -p
+# 68747470733a2f2f7777772e6861636b746865626f782e65752f0a
+
+# Decode
+echo 68747470733a2f2f7777772e6861636b746865626f782e65752f0a | xxd -p -r
+# https://www.hackthebox.eu/</pre></div>
+</div>
+</details>
+
+<details class="card" id="s14">
+<summary><span class="num">14.</span> Caesar Cipher / Rot13</summary>
+<div class="cardbody">
+<p>Har bir harf alifboda belgilangan son qadar siljitiladi. Eng keng tarqalgani — <b>rot13</b> (13 qadam siljish — shifrlash va deshifrlash bir xil operatsiya, chunki 13+13=26).</p>
+<p><b>Tanib olish belgisi:</b> matn tuzilishi (so'z uzunliklari, bo'shliqlar, URL formatlari) saqlanib qoladi — faqat harflar almashtirilgan: masalan <code>http://www</code> → <code>uggc://jjj</code>.</p>
+<div class="codebox"><button class="cp">Copy</button><pre># Rot13 Encode (tr buyrug'i bilan)
+echo https://www.hackthebox.eu/ | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+# uggcf://jjj.unpxgurobk.rh/
+
+# Rot13 Decode (bir xil buyruq — chunki rot13 o'z-o'ziga teskari)
+echo uggcf://jjj.unpxgurobk.rh/ | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+# https://www.hackthebox.eu/</pre></div>
+<div class="tip">💡 Linuxda rot13 uchun maxsus buyruq yo'q — yuqoridagi <code>tr</code> trikidan foydalaniladi. Onlayn muqobil: <a href="https://rot13.com/" target="_blank">rot13.com</a>.</div>
+</div>
+</details>
+
+<details class="card" id="s15">
+<summary><span class="num">15.</span> Boshqa kodlash turlari va avtomatik aniqlash</summary>
+<div class="cardbody">
+<p>Internetda yuzlab boshqa kodlash usullari mavjud (URL encoding, Unicode escape <code>\uXXXX</code>, Morse, Base32/Base58/Base85, ROT47 va h.k.). Har birini yodlash shart emas — avval kodlash turini aniqlab, so'ng mos dekoder qidirish yetarli.</p>
+<table>
+<tr><th>Vosita</th><th>Vazifasi</th></tr>
+<tr><td><a href="https://www.boxentriq.com/code-breaking/cipher-identifier" target="_blank">Cipher Identifier</a></td><td>Kodlangan matn turini avtomatik taxmin qiladi</td></tr>
+<tr><td><a href="https://gchq.github.io/CyberChef/" target="_blank">CyberChef</a></td><td>"Magic" recipe — ko'plab kodlash/shifrlashni avtomatik aniqlab ochishga urinadi; zanjir (chain) qilib bir nechta dekodlashni ketma-ket qo'llash mumkin</td></tr>
+</table>
+<div class="info">ℹ️ <b>Encoding vs Encryption:</b> kodlash (encoding) kalit talab qilmaydi va ommaviy algoritm bilan teskari o'giriladi (Base64, Hex, Rot13). <b>Shifrlash (encryption)</b> esa kalit talab qiladi — agar kalit skript ichida saqlanmasa, uni teskari o'girish ancha qiyinlashadi (AES, RC4 va h.k. JS obfuskatorlarida uchraydi).</div>
+</div>
+</details>
+
+<details class="card" id="s16">
+<summary><span class="num">16.</span> Amaliy pentest retseptlari</summary>
+<div class="cardbody">
+<p><b>1. To'liq JS deobfuskatsiya workflow:</b></p>
+<div class="codebox"><button class="cp">Copy</button><pre># 1) Manba kodni ochish va JS faylni topish
+#    CTRL+U → <script src="..."> havolasini kuzatish
+
+# 2) Kodni beautify qilish (agar minified bo'lsa)
+#    DevTools { } tugmasi yoki prettier.io/playground
+
+# 3) Agar packer/obfuscator ko'rinishi bo'lsa (eval(function(p,a,c,k,e,d){...}))
+#    UnPacker yoki de4js orqali deobfuscate qilish
+
+# 4) Deobfuskatsiya qilingan kodni o'qib, funksiyalarni aniqlash
+#    (XMLHttpRequest, fetch(), endpoint URL'lar, parametrlar)
+
+# 5) Topilgan endpointlarni cURL bilan qo'lda takrorlash
+curl http://target/endpoint.php -X POST -d "param=value"
+
+# 6) Server javobi kodlangan bo'lsa — Cipher Identifier/CyberChef bilan aniqlash va dekodlash</pre></div>
+<p><b>2. Shubhali/"unreleased" funksiyalarni ovlash:</b></p>
+<ul>
+<li>Barcha <code>.js</code> fayllarni ko'rib chiqing — sahifada ko'rinmas tugma/forma bilan bog'liq funksiyalar bo'lishi mumkin</li>
+<li>Har bir funksiya nomi va ichidagi endpoint/parametr nomlarini yozib oling</li>
+<li>Har birini mos HTTP metod bilan qo'lda chaqirib ko'ring — server-side ularni qabul qilishi mumkin, garchi frontendda ishlatilmasa ham</li>
+</ul>
+<p><b>3. Minified production JS'da maxfiy ma'lumot qidirish:</b></p>
+<div class="codebox"><button class="cp">Copy</button><pre># Barcha JS fayllarni yuklab olib, API kalit/endpoint qidirish
+grep -oE "(https?://[^\"' ]+|/api/[a-zA-Z0-9/_-]+)" beautified.js | sort -u</pre></div>
+</div>
+</details>
+
+<details class="card" id="s17">
+<summary><span class="num">17.</span> Manbalar</summary>
+<div class="cardbody">
+<ul>
+<li><a href="https://obfuscator.io" target="_blank">obfuscator.io — JavaScript Obfuscator</a></li>
+<li><a href="https://matthewfl.com/unPacker.html" target="_blank">UnPacker — packer deobfuscator</a></li>
+<li><a href="https://lelinhtinh.github.io/de4js/" target="_blank">de4js — JavaScript Deobfuscator</a></li>
+<li><a href="https://jsnice.org/" target="_blank">JSNice — JS kod tahlili va o'zgaruvchi nomlarini qayta tiklash</a></li>
+<li><a href="https://prettier.io/" target="_blank">Prettier — kod formatlovchi</a></li>
+<li><a href="https://gchq.github.io/CyberChef/" target="_blank">CyberChef</a></li>
+<li><a href="https://www.boxentriq.com/code-breaking/cipher-identifier" target="_blank">Cipher Identifier</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest" target="_blank">MDN — XMLHttpRequest</a></li>
+</ul>
+</div>
+</details>
+
+</main>
+
+<footer>HTB Bug Bounty Hunter Path 2025.5 — JavaScript Deobfuscation To'liq Cheat Sheet | Faqat ta'lim va avtorizatsiya qilingan test maqsadlarida foydalaning</footer>
+
+<div class="toast" id="toast">Nusxalandi!</div>
+
+<script>
+function openAll(){document.querySelectorAll('details.card').forEach(d=>d.open=true);}
+function closeAll(){document.querySelectorAll('details.card').forEach(d=>d.open=false);}
+
+document.querySelectorAll('.codebox').forEach(box=>{
+  const btn = box.querySelector('.cp');
+  const pre = box.querySelector('pre');
+  btn.addEventListener('click', ()=>{
+    navigator.clipboard.writeText(pre.textContent).then(()=>{
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 1200);
+    });
+  });
+});
+
+document.getElementById('search').addEventListener('input', e=>{
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('details.card').forEach(card=>{
+    const text = card.textContent.toLowerCase();
+    if(q === '' || text.includes(q)){
+      card.classList.remove('hidden');
+      if(q !== '') card.open = true;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+});
+</script>
+</body>
+</html>

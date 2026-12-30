@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JS Deobfuscation — Mashq Maydoni</title>
+<style>
+:root{
+  --bg:#05080f;--bg2:#0b1220;--card:#0f1a2e;--card2:#13223c;--line:#1e3354;
+  --txt:#dbe7ff;--mut:#8aa0c4;--g:#2dff9a;--c:#27d3ff;--p:#a77bff;--o:#ffb454;--r:#ff5c7a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,Roboto,sans-serif;line-height:1.6;padding:30px 20px 80px}
+code,pre,textarea,input,.mono{font-family:"Cascadia Code",Consolas,"Courier New",monospace}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,40px);margin-bottom:6px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--g),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin-bottom:26px;font-size:16px}
+.back{display:inline-block;margin-bottom:18px;color:var(--c);text-decoration:none;font-size:14px}
+.back:hover{text-decoration:underline}
+h2{font-size:22px;margin:38px 0 10px;color:var(--g)}
+h2 small{display:block;font-size:14px;color:var(--mut);font-weight:400;margin-top:4px}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.score{position:sticky;top:12px;float:right;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:14px;color:var(--mut);z-index:5}
+.score b{color:var(--g);font-size:17px}
+textarea{width:100%;min-height:90px;background:#0a1426;border:1px solid var(--line);border-radius:10px;color:var(--g);padding:12px 14px;font-size:14px;resize:vertical}
+input[type=text]{width:100%;background:#0a1426;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 14px;font-size:14px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--c)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{background:var(--card2);color:var(--txt);border:1px solid var(--line);padding:9px 16px;border-radius:8px;cursor:pointer;font-size:13.5px;transition:.15s;font-family:inherit}
+.btn:hover{border-color:var(--g);color:var(--g)}
+.btn.pri{background:var(--g);color:#031;border-color:var(--g);font-weight:700}
+.btn.pri:hover{color:#031;box-shadow:0 0 16px rgba(45,255,154,.45)}
+.btn.sec{border-color:var(--c);color:var(--c)}
+.code-out{margin-top:12px;background:#0a1426;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;white-space:pre-wrap;word-break:break-all;min-height:20px}
+.code-out.ok{border-color:var(--g);color:var(--g)}
+.code-out.bad{border-color:var(--r);color:var(--r)}
+.steps{margin-top:10px;display:none}
+.steps.show{display:block}
+.steps div{padding:6px 0 6px 14px;border-left:2px solid var(--line);margin-left:4px;color:#c5d4f0;font-size:13.5px}
+.puz-box{background:#0a1426;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--o);white-space:pre-wrap;word-break:break-all;margin-bottom:12px}
+.feedback{margin-top:10px;font-size:14px;font-weight:600;min-height:20px}
+.feedback.ok{color:var(--g)}
+.feedback.bad{color:var(--r)}
+.tag{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--p);border:1px solid var(--p);padding:2px 10px;border-radius:99px;margin-bottom:10px}
+.hint{display:none;margin-top:10px;color:var(--mut);font-size:13.5px;border-top:1px dashed var(--line);padding-top:10px}
+.hint.show{display:block}
+.pill{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12px;color:var(--mut);margin-right:6px}
+</style>
+</head>
+<body>
+<div class="score" id="score">Natija: <b>0</b> / 0</div>
+<div class="wrap">
+<a class="back" href="index.html">← Darsga qaytish</a>
+<h1>🧩 JS <em>Deobfuscation</em> — Mashq Maydoni</h1>
+<p class="sub">Bu yerdagi barcha misollar <b>mashq uchun</b> tasodifiy yaratiladi (haqiqiy FUZZ LADDER lab flaglari emas) — xohlagancha "Yangi mashq" bosib, bir xil usulni qayta-qayta mashq qilish mumkin. Maqsad: naqshni (pattern) ko'rib, qaysi dekodlash kerakligini DARHOL tanib olish.</p>
+
+<h2>🔎 Universal Dekoder <small>Istalgan kodlangan satrni shu yerga tashlang — tizim turini o'zi aniqlaydi</small></h2>
+<div class="card">
+  <textarea id="uIn" placeholder="masalan: SFRCe3Rlc3R9 yoki \x48\x54\x42 yoki 72,84,66"></textarea>
+  <div class="row">
+    <button class="btn pri" onclick="autoDecode()">⚡ Aniqlash va dekodlash</button>
+    <button class="btn" onclick="document.getElementById('uIn').value='';document.getElementById('uOut').textContent=''">Tozalash</button>
+  </div>
+  <div class="code-out" id="uOut"></div>
+</div>
+
+<h2>1️⃣ Base64 <small>A-Za-z0-9+/ belgilar, ba'zan = bilan tugaydi</small></h2>
+<div class="card" id="p-b64"></div>
+
+<h2>2️⃣ Hex Escape <small>\xNN ketma-ketligi — har bir belgi 2 ta 16-lik raqam</small></h2>
+<div class="card" id="p-hex"></div>
+
+<h2>3️⃣ Char Code Array <small>String.fromCharCode(N1,N2,...) — har bir son bitta belgi</small></h2>
+<div class="card" id="p-cc"></div>
+
+<h2>4️⃣ Qiyin: Ko'p qavatli (nested) <small>Avval Base64, keyin natija yana Hex escape bo'lib chiqadi</small></h2>
+<div class="card" id="p-nest"></div>
+
+</div>
+<script>
+let total=0, correct=0;
+function updScore(){document.querySelector('#score b').textContent=correct;document.querySelector('#score').lastChild.textContent=' / '+total;document.getElementById('score').innerHTML='Natija: <b>'+correct+'</b> / '+total;}
+
+function randFlag(tag){
+  const words=['sikl','qiymat','parol','token','kalit','maxfiy','natija','endpoint'];
+  const w=words[Math.floor(Math.random()*words.length)];
+  const suf=Math.random().toString(16).slice(2,6);
+  return 'PRACTICE{'+tag+'_'+w+'_'+suf+'}';
+}
+function toHexEsc(s){return [...s].map(c=>'\\x'+c.charCodeAt(0).toString(16).padStart(2,'0')).join('');}
+function toCharCodeArr(s){return [...s].map(c=>c.charCodeAt(0));}
+
+// ---------- Universal decoder ----------
+function autoDecode(){
+  const raw = document.getElementById('uIn').value.trim();
+  const out = document.getElementById('uOut');
+  if(!raw){out.className='code-out';out.textContent='Avval biror narsa kiriting.';return;}
+  try{
+    // char code array: "72,84,66" or "String.fromCharCode(72,84,66)"
+    let m = raw.match(/fromCharCode\(([^)]+)\)/i);
+    let nums = null;
+    if(m) nums = m[1];
+    else if(/^[\d,\s]+$/.test(raw) && raw.includes(',')) nums = raw;
+    if(nums){
+      const arr = nums.split(',').map(x=>parseInt(x.trim(),10)).filter(n=>!isNaN(n));
+      const res = String.fromCharCode(...arr);
+      out.className='code-out ok';
+      out.textContent='Aniqlandi: Char Code Array\n→ '+res;
+      return;
+    }
+    // hex escape
+    if(/^(\\x[0-9a-fA-F]{2})+$/.test(raw.replace(/\s/g,''))){
+      const hex = raw.replace(/\\x/g,'');
+      let res='';
+      for(let i=0;i<hex.length;i+=2) res+=String.fromCharCode(parseInt(hex.substr(i,2),16));
+      out.className='code-out ok';
+      out.textContent='Aniqlandi: Hex Escape (\\xNN)\n→ '+res;
+      return;
+    }
+    // unicode escape
+    if(/^(\\u[0-9a-fA-F]{4})+$/.test(raw.replace(/\s/g,''))){
+      const res = raw.replace(/\\u([0-9a-fA-F]{4})/g,(_,h)=>String.fromCharCode(parseInt(h,16)));
+      out.className='code-out ok';
+      out.textContent='Aniqlandi: Unicode Escape (\\uNNNN)\n→ '+res;
+      return;
+    }
+    // base64
+    if(/^[A-Za-z0-9+/]+={0,2}$/.test(raw) && raw.length%4===0){
+      const res = atob(raw);
+      let second = '';
+      // check if the decoded result is itself hex-escaped (nested)
+      if(/^(\\x[0-9a-fA-F]{2})+$/.test(res.replace(/\s/g,''))){
+        const hex = res.replace(/\\x/g,'');
+        let r2='';
+        for(let i=0;i<hex.length;i+=2) r2+=String.fromCharCode(parseInt(hex.substr(i,2),16));
+        second = '\n  → bu ham Hex Escape ekan, yana dekodlasak: '+r2;
+      }
+      out.className='code-out ok';
+      out.textContent='Aniqlandi: Base64\n→ '+res+second;
+      return;
+    }
+    out.className='code-out bad';
+    out.textContent='Format tanilmadi. Base64 / \\xNN / \\uNNNN / raqamlar ro\'yxati ko\'rinishida ekanini tekshiring.';
+  }catch(e){
+    out.className='code-out bad';
+    out.textContent='Dekodlashda xato: satr noto\'g\'ri formatda bo\'lishi mumkin.';
+  }
+}
+
+// ---------- Puzzle factory ----------
+function makePuzzle(containerId, label, genFn){
+  const box = document.getElementById(containerId);
+  let current = null;
+  function render(){
+    current = genFn();
+    total++; updScore();
+    box.innerHTML = `
+      <span class="tag">${label}</span>
+      <div class="puz-box">${current.display}</div>
+      <input type="text" id="${containerId}-in" placeholder="Dekodlangan natijani shu yerga yozing...">
+      <div class="row">
+        <button class="btn pri" onclick="checkPuzzle('${containerId}')">✅ Tekshirish</button>
+        <button class="btn sec" onclick="showHint('${containerId}')">💡 Yordam</button>
+        <button class="btn" onclick="newPuzzle_${containerId.replace(/-/g,'_')}()">🔄 Yangi mashq</button>
+      </div>
+      <div class="feedback" id="${containerId}-fb"></div>
+      <div class="hint" id="${containerId}-hint">${current.hint}</div>
+    `;
+    box.dataset.answer = current.answer;
+  }
+  window['newPuzzle_'+containerId.replace(/-/g,'_')] = render;
+  box._render = render;
+  render();
+}
+function checkPuzzle(id){
+  const box = document.getElementById(id);
+  const val = document.getElementById(id+'-in').value.trim();
+  const fb = document.getElementById(id+'-fb');
+  if(val === box.dataset.answer){
+    fb.className='feedback ok';
+    fb.textContent='✅ To\'g\'ri! Javob: '+box.dataset.answer;
+    correct++; updScore();
+  } else {
+    fb.className='feedback bad';
+    fb.textContent='❌ Hali emas. Yana urinib ko\'ring yoki "Yordam" tugmasini bosing.';
+  }
+}
+function showHint(id){
+  document.getElementById(id+'-hint').classList.add('show');
+}
+
+// Base64 puzzle
+makePuzzle('p-b64','Base64', ()=>{
+  const ans = randFlag('b64');
+  const enc = btoa(ans);
+  return {
+    answer: ans,
+    display: `var _k = "${enc}";`,
+    hint: `Terminalda: <code>echo ${enc} | base64 -d</code> &nbsp; yoki brauzer konsolida: <code>atob('${enc}')</code>`
+  };
+});
+
+// Hex escape puzzle
+makePuzzle('p-hex','Hex Escape', ()=>{
+  const ans = randFlag('hex');
+  const enc = toHexEsc(ans);
+  return {
+    answer: ans,
+    display: `var _e = "${enc}";`,
+    hint: `Brauzer konsolida qo'shtirnoq bilan yozing: <code>"${enc}"</code> — JS o'zi dekodlab ko'rsatadi. Yoki Python: <code>bytes.fromhex('${enc.replace(/\\x/g,'')}').decode()</code>`
+  };
+});
+
+// Char code array puzzle
+makePuzzle('p-cc','Char Code Array', ()=>{
+  const ans = randFlag('cc');
+  const arr = toCharCodeArr(ans);
+  return {
+    answer: ans,
+    display: `String.fromCharCode(${arr.join(',')})`,
+    hint: `Brauzer konsolida xuddi shu qatorni ishga tushiring, yoki Python: <code>bytes([${arr.join(',')}]).decode()</code>`
+  };
+});
+
+// Nested puzzle (base64 of hex-escaped string)
+makePuzzle('p-nest','Base64 → Hex Escape (2 qavat)', ()=>{
+  const ans = randFlag('nest');
+  const hexEsc = toHexEsc(ans);
+  const enc = btoa(hexEsc);
+  return {
+    answer: ans,
+    display: `var _n = "${enc}";`,
+    hint: `1-qadam: Base64 dekodlang (<code>atob('${enc}')</code>) — natija yana \\xNN ko'rinishida chiqadi.<br>2-qadam: shu natijani konsolga qo'shtirnoq bilan yozib, yana dekodlang.`
+  };
+});
+</script>
+</body>
+</html>

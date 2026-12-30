@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><title>Nmap — To'liq Cheat Sheet (CPTS: Network Enumeration with Nmap)</title>
+<style>
+@page{size:A4;margin:12mm 11mm}
+*{box-sizing:border-box}
+body{font:10pt/1.42 "Segoe UI",Arial,sans-serif;color:#1b1f24;margin:0}
+h1{font-size:26pt;margin:0;color:#0b5cad}
+.cover{border:3px solid #0b5cad;border-radius:10px;padding:18px 22px;margin-bottom:12px}
+.cover p{margin:4px 0}
+h2{font-size:14.5pt;color:#fff;background:#0b5cad;padding:5px 10px;border-radius:5px;margin:18px 0 8px;page-break-after:avoid}
+h3{font-size:11.5pt;color:#0b5cad;margin:12px 0 4px;border-bottom:1px solid #c9d1d9;padding-bottom:2px;page-break-after:avoid}
+p{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:5px 0 8px;font-size:9.3pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th,td{border:1px solid #c9d1d9;padding:3.5px 6px;text-align:left;vertical-align:top}
+th{background:#e8eef6}
+td:first-child{white-space:nowrap;font-family:Consolas,monospace;font-size:9pt;color:#7a1f00;font-weight:600}
+td.w{white-space:normal}
+code{background:#eef1f5;padding:0 4px;border-radius:3px;font:9pt Consolas,monospace}
+pre{background:#10151b;color:#e6edf3;padding:7px 10px;border-radius:5px;font:8.8pt/1.4 Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:4px 0 8px;page-break-inside:avoid}
+pre .c{color:#7ee787}
+.def{background:#eef6ff;border-left:4px solid #0b5cad;padding:6px 10px;margin:6px 0;page-break-inside:avoid}
+.tip{background:#eaf7ee;border-left:4px solid #2ea043;padding:6px 10px;margin:6px 0;page-break-inside:avoid}
+.warn{background:#fff7e6;border-left:4px solid #f0a020;padding:6px 10px;margin:6px 0;page-break-inside:avoid}
+.toc{columns:2;font-size:9.6pt}
+.toc li{margin:1px 0}
+.two{display:flex;gap:10px}.two>div{flex:1}
+.small{font-size:8.8pt;color:#5b6672}
+</style></head><body>
+
+<div class="cover">
+<h1>NMAP — To'liq Cheat Sheet</h1>
+<p><b>Mavzu:</b> CPTS / HTB Academy — <i>Network Enumeration with Nmap</i> (Host Discovery, Host &amp; Port Scanning, Saving the Results, Service Enumeration, NSE, Performance, Firewall/IDS/IPS Evasion).</p>
+<p><b>Tarkib:</b> har bo'lim oldidan qisqa ta'rif → barcha opsiyalar jadvali → amaliy misollar → tayyor kombinatsiyalar.</p>
+<p class="small">Nmap 7.9x asosida. Faqat ruxsat berilgan (o'zingizning yoki lab) tarmoqlarda ishlating.</p>
+</div>
+
+<ol class="toc">
+<li>Asosiy tushunchalar (Nmap, arxitektura, port holatlari)</li>
+<li>Sintaksis va target ko'rsatish</li>
+<li>Host Discovery</li>
+<li>Skan texnikalari (TCP/UDP)</li>
+<li>Port ko'rsatish</li>
+<li>Service / Version aniqlash va Banner Grabbing</li>
+<li>OS aniqlash</li>
+<li>NSE — Nmap Scripting Engine</li>
+<li>Performance va Timing</li>
+<li>Firewall / IDS / IPS Evasion</li>
+<li>Natijalarni saqlash (Output)</li>
+<li>Boshqa foydali opsiyalar</li>
+<li>Skan paytida klavishlar</li>
+<li>Tayyor kombinatsiyalar (workflow)</li>
+<li>Servislar bo'yicha NSE retseptlari</li>
+<li>Natijalarni qayta ishlash (grep, xsltproc, ndiff)</li>
+<li>Muhim portlar ro'yxati</li>
+<li>Xatolar, maslahatlar va CPTS lab yechim yo'li</li>
+</ol>
+
+<!-- ================================================================ -->
+<h2>1. Asosiy tushunchalar</h2>
+<div class="def"><b>Nmap (Network Mapper)</b> — ochiq manbali tarmoq skaneri. Tarmoqdagi tirik hostlarni, ochiq portlarni, ularda ishlayotgan servis va versiyalarni, operatsion tizimni, firewall/IDS mavjudligini aniqlaydi. NSE (Lua skriptlar) orqali zaifliklarni ham tekshiradi.</div>
+<h3>Qo'llanish sohalari</h3>
+<p>Tarmoq inventarizatsiyasi · xavfsizlik auditi · firewall/IDS sozlamalarini tekshirish · pentestning <b>enumeration</b> bosqichi · servis va zaifliklarni aniqlash · monitoring.</p>
+<h3>Arxitektura (Nmap nimalarni qila oladi)</h3>
+<table><tr><th>Qism</th><th>Vazifasi</th></tr>
+<tr><td>Host discovery</td><td class="w">Qaysi hostlar tirik (online)</td></tr>
+<tr><td>Port scanning</td><td class="w">Qaysi portlar ochiq/yopiq/filtrlangan</td></tr>
+<tr><td>Service enumeration</td><td class="w">Port ortidagi servis va uning versiyasi</td></tr>
+<tr><td>OS detection</td><td class="w">TCP/IP stek "barmoq izi" orqali OT</td></tr>
+<tr><td>NSE</td><td class="w">Skriptlar: qo'shimcha enumeration, brute force, vuln tekshiruv</td></tr></table>
+
+<h3>6 ta port holati</h3>
+<table><tr><th>Holat</th><th>Ma'nosi</th></tr>
+<tr><td>open</td><td class="w">Portga ulanish o'rnatildi (TCP SYN-ACK, UDP javob qaytdi).</td></tr>
+<tr><td>closed</td><td class="w">Host javob berdi, lekin port yopiq (TCP RST). Host tirikligini ham bildiradi.</td></tr>
+<tr><td>filtered</td><td class="w">Javob yo'q yoki ICMP "unreachable" — firewall paketni tashlayapti. Nmap aniq ayta olmaydi.</td></tr>
+<tr><td>unfiltered</td><td class="w">Faqat <code>-sA</code> da: port yetib boriladi, lekin ochiq/yopiqligi noma'lum.</td></tr>
+<tr><td>open|filtered</td><td class="w">Javob kelmadi (ko'pincha UDP, FIN/NULL/Xmas skanlarda). Ochiq yoki filtrlangan.</td></tr>
+<tr><td>closed|filtered</td><td class="w">Faqat IP ID idle skan (<code>-sI</code>) da: yopiq yoki filtrlangan.</td></tr></table>
+
+<h3>TCP 3-way handshake va flaglar</h3>
+<p><code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code> = ulanish. <code>RST</code> = rad etish/yopish. Flaglar: <b>SYN</b> ulanish so'rovi, <b>ACK</b> tasdiq, <b>RST</b> uzish, <b>FIN</b> tugatish, <b>PSH</b> ma'lumotni darhol berish, <b>URG</b> shoshilinch.</p>
+<div class="tip"><b>root kerakmi?</b> Xom paketlar (SYN, UDP, OS, ARP, evasion) <b>root/sudo</b> talab qiladi. Root bo'lmasa Nmap avtomatik <code>-sT</code> (connect) ga o'tadi.</div>
+
+<!-- ================================================================ -->
+<h2>2. Sintaksis va target ko'rsatish</h2>
+<pre>nmap [Skan turi(lar)] [Opsiyalar] {target}</pre>
+<table><tr><th>Opsiya / format</th><th>Ta'rif</th><th>Misol</th></tr>
+<tr><td>IP / hostname</td><td class="w">Bitta host</td><td>nmap 10.129.2.18</td></tr>
+<tr><td>CIDR</td><td class="w">Butun subnet</td><td>nmap 10.129.2.0/24</td></tr>
+<tr><td>Diapazon</td><td class="w">Oktet bo'yicha oraliq</td><td>nmap 10.129.2.18-20</td></tr>
+<tr><td>Ro'yxat</td><td class="w">Bir necha IP</td><td>nmap 10.129.2.18 10.129.2.19</td></tr>
+<tr><td>Vergul</td><td class="w">Oktet ichida tanlash</td><td>nmap 10.129.2.1,5,9</td></tr>
+<tr><td>-iL &lt;fayl&gt;</td><td class="w">Fayldan targetlar (har qatorda bitta)</td><td>nmap -iL hosts.lst</td></tr>
+<tr><td>-iR &lt;n&gt;</td><td class="w">Tasodifiy n ta internet IP (labda ishlatmang)</td><td>nmap -iR 10</td></tr>
+<tr><td>--exclude &lt;h1,h2&gt;</td><td class="w">Targetlardan chiqarib tashlash</td><td>--exclude 10.129.2.1</td></tr>
+<tr><td>--excludefile &lt;f&gt;</td><td class="w">Fayldagi hostlarni chiqarish</td><td>--excludefile skip.txt</td></tr>
+<tr><td>-n</td><td class="w">DNS rezolyutsiyani o'chirish (tezroq, shovqinsiz)</td><td>nmap -n 10.129.2.0/24</td></tr>
+<tr><td>-R</td><td class="w">Hamma hostga reverse DNS so'rash</td><td>nmap -R 10.129.2.0/24</td></tr>
+<tr><td>--dns-servers &lt;s1,s2&gt;</td><td class="w">Rezolyutsiya uchun DNS server</td><td>--dns-servers 10.129.2.1</td></tr>
+<tr><td>--system-dns</td><td class="w">OT ning DNS rezolveridan foydalanish</td><td></td></tr>
+<tr><td>--resolve-all</td><td class="w">Hostname ning barcha IP larini skan qilish</td><td></td></tr>
+<tr><td>-sL</td><td class="w">List scan: paket yubormaydi, faqat targetlar ro'yxati va rDNS</td><td>nmap -sL 10.129.2.0/24</td></tr></table>
+
+<!-- ================================================================ -->
+<h2>3. Host Discovery</h2>
+<div class="def"><b>Host discovery</b> — port skanidan oldin qaysi hostlar tirikligini aniqlash. Standart holatda (root, lokal tarmoq) Nmap <b>ARP ping</b>, boshqa tarmoqda ICMP echo + TCP SYN 443 + TCP ACK 80 + ICMP timestamp yuboradi. Firewall ICMP ni bloklasa host "down" ko'rinishi mumkin — shunda <code>-Pn</code>.</div>
+<table><tr><th>Opsiya</th><th>Ta'rif</th></tr>
+<tr><td>-sn</td><td class="w">Port skanini o'chiradi — faqat ping sweep (host tirikligini aniqlash)</td></tr>
+<tr><td>-Pn</td><td class="w">Discovery ni o'tkazib yuborish: hamma host "tirik" deb qabul qilinadi</td></tr>
+<tr><td>-PS[portlar]</td><td class="w">TCP SYN ping (standart 80). <code>-PS22,80,443</code></td></tr>
+<tr><td>-PA[portlar]</td><td class="w">TCP ACK ping — stateless firewall'dan o'tishi mumkin</td></tr>
+<tr><td>-PU[portlar]</td><td class="w">UDP ping (standart 40125)</td></tr>
+<tr><td>-PY[portlar]</td><td class="w">SCTP INIT ping</td></tr>
+<tr><td>-PE</td><td class="w">ICMP Echo request (oddiy ping)</td></tr>
+<tr><td>-PP</td><td class="w">ICMP Timestamp request</td></tr>
+<tr><td>-PM</td><td class="w">ICMP Address mask request</td></tr>
+<tr><td>-PO[protokollar]</td><td class="w">IP protocol ping (1,2,4 standart)</td></tr>
+<tr><td>-PR</td><td class="w">ARP ping (lokal Ethernet tarmoqda eng ishonchli, standart)</td></tr>
+<tr><td>--disable-arp-ping</td><td class="w">ARP ni o'chirish (ICMP/TCP ping haqiqatda ishlashini ko'rish uchun)</td></tr>
+<tr><td>--send-ip</td><td class="w">Paketlarni IP darajasida yuborish (ARP o'rniga)</td></tr>
+<tr><td>--traceroute</td><td class="w">Hostgacha bo'lgan yo'lni (hop) ko'rsatish</td></tr>
+<tr><td>--discovery-ignore-rst</td><td class="w">RST javoblarini "tirik" belgisi sifatida hisoblamaslik</td></tr>
+<tr><td>--reason</td><td class="w">Host/port holatining sababini ko'rsatadi (masalan <code>arp-response</code>, <code>echo-reply</code>, <code>syn-ack</code>)</td></tr>
+<tr><td>--packet-trace</td><td class="w">Yuborilgan/qabul qilingan barcha paketlarni ko'rsatadi</td></tr></table>
+<h3>Misollar (modul bo'yicha)</h3>
+<pre><span class="c"># Subnetdagi tirik hostlar, faqat IP larni olish</span>
+sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5
+<span class="c"># Fayldagi IP lar</span>
+sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d" " -f5
+<span class="c"># Bitta host: ARP emas, haqiqiy ICMP echo javobini ko'rish</span>
+sudo nmap 10.129.2.18 -sn -oA host -PE --packet-trace --disable-arp-ping --reason
+<span class="c"># ICMP bloklangan bo'lsa: TCP ping bilan</span>
+sudo nmap -sn -PS22,80,443,3389 -PA80 10.129.2.0/24</pre>
+<div class="tip"><b>TTL</b> bo'yicha OT taxmini: ~64 → Linux/Unix, ~128 → Windows, ~255 → tarmoq qurilmasi.</div>
+
+<!-- ================================================================ -->
+<h2>4. Skan texnikalari</h2>
+<div class="def"><b>Skan texnikasi</b> — portga qanday paket yuborilishi va javobga qarab holat qanday belgilanishi. Standart: root bo'lsa <code>-sS</code>, aks holda <code>-sT</code>. Bir vaqtda bitta TCP texnikasi + <code>-sU</code> ishlatish mumkin.</div>
+<table><tr><th>Opsiya</th><th>Nomi</th><th>Qanday ishlaydi / qachon</th></tr>
+<tr><td>-sS</td><td>TCP SYN (half-open)</td><td class="w">SYN yuboradi; SYN-ACK → open, RST → closed, javob yo'q → filtered. Ulanishni tugatmaydi — tez va kamroq iz qoldiradi. Standart (root).</td></tr>
+<tr><td>-sT</td><td>TCP Connect</td><td class="w">To'liq 3-way handshake (OT connect()). Root kerak emas. Eng aniq, lekin loglarda ko'rinadi. Proxy orqali ham ishlaydi.</td></tr>
+<tr><td>-sU</td><td>UDP</td><td class="w">Bo'sh/protokolga mos UDP paket. Javob → open; ICMP port unreachable (type 3 code 3) → closed; javob yo'q → open|filtered. Sekin.</td></tr>
+<tr><td>-sA</td><td>TCP ACK</td><td class="w">Faqat ACK. RST → <b>unfiltered</b>, javob yo'q → filtered. Ochiq/yopiq emas, <b>firewall qoidalarini</b> aniqlash uchun.</td></tr>
+<tr><td>-sW</td><td>TCP Window</td><td class="w">ACK kabi, lekin RST dagi window maydoniga qarab open/closed ajratadi (ba'zi tizimlarda).</td></tr>
+<tr><td>-sM</td><td>Maimon</td><td class="w">FIN/ACK yuboradi (eski BSD tizimlari uchun).</td></tr>
+<tr><td>-sN</td><td>TCP NULL</td><td class="w">Hech qanday flag yo'q. RST → closed, javob yo'q → open|filtered. Windows bunga RST qaytaradi.</td></tr>
+<tr><td>-sF</td><td>TCP FIN</td><td class="w">Faqat FIN. NULL kabi talqin qilinadi. Stateless firewall'dan o'tishi mumkin.</td></tr>
+<tr><td>-sX</td><td>Xmas</td><td class="w">FIN+PSH+URG. NULL kabi talqin.</td></tr>
+<tr><td>--scanflags &lt;f&gt;</td><td>Custom</td><td class="w">O'zingiz flag tanlaysiz: <code>--scanflags URGACKPSHRSTSYNFIN</code> yoki <code>--scanflags 9</code>.</td></tr>
+<tr><td>-sI &lt;zombie[:port]&gt;</td><td>Idle scan</td><td class="w">Boshqa ("zombie") hostning IP ID ketma-ketligi orqali — sizning IP ingiz target'ga ko'rinmaydi.</td></tr>
+<tr><td>-sY / -sZ</td><td>SCTP INIT / COOKIE-ECHO</td><td class="w">SCTP protokoli portlari (telekom).</td></tr>
+<tr><td>-sO</td><td>IP protocol scan</td><td class="w">Port emas, qaysi IP protokollari (TCP, UDP, ICMP, GRE...) qo'llab-quvvatlanishini aniqlaydi.</td></tr>
+<tr><td>-b &lt;ftp relay&gt;</td><td>FTP bounce</td><td class="w">Eski FTP serverlardan proxy sifatida foydalanish (hozir deyarli uchramaydi).</td></tr></table>
+<h3>Misollar</h3>
+<pre><span class="c"># Top 10 TCP port</span>
+sudo nmap 10.129.2.28 --top-ports=10
+<span class="c"># Paketlarni kuzatish (SYN skan, port 21)</span>
+sudo nmap 10.129.2.28 -p 21 --packet-trace -Pn -n --disable-arp-ping
+<span class="c"># Connect skan 443</span>
+sudo nmap 10.129.2.28 -p 443 --packet-trace --disable-arp-ping -Pn -n --reason -sT
+<span class="c"># UDP top 100 (tez)</span>
+sudo nmap 10.129.2.28 -F -sU
+<span class="c"># Bitta UDP portni sabab bilan</span>
+sudo nmap 10.129.2.28 -sU -Pn -n --disable-arp-ping --packet-trace -p 137 --reason
+<span class="c"># TCP va UDP birga</span>
+sudo nmap -sS -sU -p T:22,80,443,U:53,161 10.129.2.28</pre>
+<div class="tip"><b>Filtered portni farqlash:</b> paket <b>dropped</b> bo'lsa javob yo'q (Nmap qayta urinadi, sekin); <b>rejected</b> bo'lsa ICMP type 3 code 3 (port unreachable) keladi — bu firewall borligini bildiradi.</div>
+
+<!-- ================================================================ -->
+<h2>5. Port ko'rsatish</h2>
+<div class="def">Standart holatda Nmap <b>eng ko'p uchraydigan 1000 ta</b> TCP portni skan qiladi (<code>nmap-services</code> chastotasi bo'yicha). Nostandart portdagi servislarni topish uchun <code>-p-</code> shart.</div>
+<table><tr><th>Opsiya</th><th>Ta'rif</th><th>Misol</th></tr>
+<tr><td>-p &lt;port&gt;</td><td class="w">Bitta port</td><td>-p 22</td></tr>
+<tr><td>-p &lt;ro'yxat&gt;</td><td class="w">Ro'yxat/oraliq</td><td>-p 22,80,443,8000-8100</td></tr>
+<tr><td>-p-</td><td class="w">Barcha 65535 port (1-65535)</td><td>-p-</td></tr>
+<tr><td>-p U:..,T:..</td><td class="w">Protokol bo'yicha (S: SCTP)</td><td>-sU -sS -p U:53,T:21-25</td></tr>
+<tr><td>-p &lt;nom&gt;</td><td class="w">Servis nomi bo'yicha, wildcard bilan</td><td>-p http*,ssh</td></tr>
+<tr><td>-F</td><td class="w">Fast: top 100 port</td><td>-F</td></tr>
+<tr><td>--top-ports &lt;n&gt;</td><td class="w">Eng mashhur n ta port</td><td>--top-ports 200</td></tr>
+<tr><td>--port-ratio &lt;0-1&gt;</td><td class="w">Chastotasi shu nisbatdan yuqori portlar</td><td>--port-ratio 0.1</td></tr>
+<tr><td>-r</td><td class="w">Portlarni tasodifiy emas, ketma-ket skan qilish</td><td>-r</td></tr>
+<tr><td>--exclude-ports &lt;p&gt;</td><td class="w">Portlarni chiqarib tashlash (masalan tuzoq port)</td><td>--exclude-ports 31999</td></tr>
+<tr><td>--allports</td><td class="w">-sV da hech qaysi portni (9100 printer ham) o'tkazmaslik</td><td></td></tr></table>
+
+<!-- ================================================================ -->
+<h2>6. Service / Version aniqlash va Banner Grabbing</h2>
+<div class="def"><b>Service enumeration</b> — ochiq port ortida aynan qaysi dastur va qaysi versiya ishlayotganini aniqlash. Versiya ma'lum bo'lsa — unga mos zaiflik/eksploit qidiriladi. Nmap <code>nmap-service-probes</code> dagi so'rovlarni yuborib, javobni imzolar bilan solishtiradi.</div>
+<table><tr><th>Opsiya</th><th>Ta'rif</th></tr>
+<tr><td>-sV</td><td class="w">Servis/versiya aniqlash</td></tr>
+<tr><td>--version-intensity &lt;0-9&gt;</td><td class="w">Qancha probe sinalsin (standart 7). Yuqori = aniqroq, sekinroq</td></tr>
+<tr><td>--version-light</td><td class="w">Intensity 2 (tez)</td></tr>
+<tr><td>--version-all</td><td class="w">Intensity 9 (barcha probe)</td></tr>
+<tr><td>--version-trace</td><td class="w">Versiya aniqlash jarayonini batafsil ko'rsatish (debug)</td></tr>
+<tr><td>-A</td><td class="w">Aggressive: <code>-sV -O -sC --traceroute</code> birga</td></tr>
+<tr><td>--stats-every &lt;t&gt;</td><td class="w">Har t vaqtda progress chiqarish: <code>--stats-every=5s</code></td></tr></table>
+<h3>Misollar</h3>
+<pre><span class="c"># To'liq port + versiya, progress bilan</span>
+sudo nmap 10.129.2.28 -p- -sV --stats-every=5s
+<span class="c"># Verbose: topilgan portni darhol ko'rsatadi</span>
+sudo nmap 10.129.2.28 -p- -sV -v
+<span class="c"># Faqat bitta port, paket izi bilan</span>
+sudo nmap 10.129.2.28 -p- -sV -Pn -n --disable-arp-ping --packet-trace</pre>
+<h3>Qo'lda banner grabbing (Nmap ko'rsatmagan ma'lumot uchun)</h3>
+<p>Nmap ba'zan bannerning bir qismini ko'rsatmaydi (masalan SMTP 25 da OT nomi). Qo'lda ulanib tekshiring:</p>
+<pre><span class="c"># Netcat bilan bannerni olish</span>
+nc -nv 10.129.2.28 25
+<span class="c"># Trafikni tutib turish (alohida oynada)</span>
+sudo tcpdump -i eth0 host 10.10.14.2 and 10.129.2.28
+<span class="c"># Nmap banner skripti</span>
+nmap -sV -p25 --script banner 10.129.2.28
+<span class="c"># Boshqa vositalar</span>
+ncat 10.129.2.28 21  ·  curl -I http://10.129.2.28  ·  openssl s_client -connect 10.129.2.28:443</pre>
+
+<!-- ================================================================ -->
+<h2>7. OS aniqlash</h2>
+<div class="def"><b>OS detection</b> — TCP/IP stekining o'ziga xos javoblari (TTL, window size, TCP opsiyalari, IP ID) bo'yicha OT ni taxmin qilish. Kamida bitta ochiq va bitta yopiq port bo'lsa aniqroq bo'ladi.</div>
+<table><tr><th>Opsiya</th><th>Ta'rif</th></tr>
+<tr><td>-O</td><td class="w">OS aniqlashni yoqish</td></tr>
+<tr><td>--osscan-limit</td><td class="w">Faqat istiqbolli (ochiq+yopiq porti bor) hostlarda</td></tr>
+<tr><td>--osscan-guess / --fuzzy</td><td class="w">Aniq moslik bo'lmasa ham eng yaqin taxminni ko'rsatish</td></tr>
+<tr><td>--max-os-tries &lt;n&gt;</td><td class="w">OS aniqlash urinishlari soni</td></tr></table>
+<pre>sudo nmap -O --osscan-guess 10.129.2.28
+sudo nmap -A 10.129.2.28</pre>
+
+<!-- ================================================================ -->
+<h2>8. NSE — Nmap Scripting Engine</h2>
+<div class="def"><b>NSE</b> — Lua tilidagi skriptlar orqali Nmap imkoniyatini kengaytirish: servis bilan muloqot, qo'shimcha enumeration, brute force, zaiflik tekshiruvi. Skriptlar <code>/usr/share/nmap/scripts/</code> da, <b>14 ta kategoriyaga</b> bo'lingan.</div>
+<h3>Kategoriyalar</h3>
+<table><tr><th>Kategoriya</th><th>Ta'rif</th></tr>
+<tr><td>auth</td><td class="w">Autentifikatsiya ma'lumotlarini aniqlash</td></tr>
+<tr><td>broadcast</td><td class="w">Broadcast orqali host topish (lokal tarmoq)</td></tr>
+<tr><td>brute</td><td class="w">Login/parol brute force</td></tr>
+<tr><td>default</td><td class="w"><code>-sC</code> bilan ishga tushadigan standart xavfsiz skriptlar</td></tr>
+<tr><td>discovery</td><td class="w">Servislarni chuqurroq o'rganish (SNMP, SMB, DNS...)</td></tr>
+<tr><td>dos</td><td class="w">DoS zaifliklarini tekshirish — servisga zarar berishi mumkin, lablarda ham ehtiyot</td></tr>
+<tr><td>exploit</td><td class="w">Ma'lum zaifliklarni ekspluatatsiya qilishga urinish</td></tr>
+<tr><td>external</td><td class="w">Tashqi servislardan foydalanadi (whois va h.k.) — ma'lumot tashqariga chiqadi</td></tr>
+<tr><td>fuzzer</td><td class="w">Kutilmagan ma'lumot yuborib xato topish</td></tr>
+<tr><td>intrusive</td><td class="w">Targetga salbiy ta'sir qilishi mumkin bo'lgan skriptlar</td></tr>
+<tr><td>malware</td><td class="w">Zararli dastur/backdoor belgilarini tekshirish</td></tr>
+<tr><td>safe</td><td class="w">Xavfsiz, buzmaydigan skriptlar</td></tr>
+<tr><td>version</td><td class="w">Versiya aniqlashni kengaytiradi (-sV bilan)</td></tr>
+<tr><td>vuln</td><td class="w">Ma'lum zaifliklarni (CVE) tekshirish</td></tr></table>
+<h3>Opsiyalar</h3>
+<table><tr><th>Opsiya</th><th>Ta'rif</th></tr>
+<tr><td>-sC</td><td class="w"><code>--script=default</code> bilan teng</td></tr>
+<tr><td>--script &lt;nom|kategoriya|fayl|papka&gt;</td><td class="w">Skript(lar)ni tanlash; vergul bilan bir nechta</td></tr>
+<tr><td>--script "http-*"</td><td class="w">Wildcard bilan</td></tr>
+<tr><td>--script "default or safe"</td><td class="w">Mantiqiy ifoda: and / or / not</td></tr>
+<tr><td>--script "not intrusive"</td><td class="w">Intrusive dan tashqari hammasi</td></tr>
+<tr><td>--script-args &lt;k=v,...&gt;</td><td class="w">Skriptga argument: <code>--script-args http.useragent="X"</code></td></tr>
+<tr><td>--script-args-file &lt;f&gt;</td><td class="w">Argumentlarni fayldan</td></tr>
+<tr><td>--script-trace</td><td class="w">Skript yuborgan/olgan ma'lumotni ko'rsatish</td></tr>
+<tr><td>--script-help &lt;nom&gt;</td><td class="w">Skript haqida yordam</td></tr>
+<tr><td>--script-updatedb</td><td class="w">Skriptlar bazasini yangilash (yangi skript qo'shilganda)</td></tr>
+<tr><td>--script-timeout &lt;t&gt;</td><td class="w">Bitta skript uchun maksimal vaqt</td></tr></table>
+<h3>Misollar</h3>
+<pre><span class="c"># Standart skriptlar</span>
+sudo nmap 10.129.2.28 -sC
+<span class="c"># Kategoriya</span>
+sudo nmap 10.129.2.28 --script vuln
+<span class="c"># Aniq skriptlar</span>
+sudo nmap 10.129.2.28 -p 25 --script banner,smtp-commands
+<span class="c"># Aggressive (versiya + OS + traceroute + default skriptlar)</span>
+sudo nmap 10.129.2.28 -p 80 -A
+<span class="c"># Zaiflik tekshiruvi (veb)</span>
+sudo nmap 10.129.2.28 -p 80 -sV --script vuln
+<span class="c"># Skript qidirish</span>
+ls /usr/share/nmap/scripts | grep -i smb
+nmap --script-help "smb-enum*"
+grep -l '"vuln"' /usr/share/nmap/scripts/*.nse | head</pre>
+
+<!-- ================================================================ -->
+<h2>9. Performance va Timing</h2>
+<div class="def"><b>Performance</b> — skan tezligi va ishonchliligini boshqarish: parallel paketlar soni, javob kutish vaqti (RTT), qayta urinishlar, paket yuborish tezligi. Tez skan ochiq portlarni <b>o'tkazib yuborishi</b> mumkin — tezlik va aniqlik o'rtasida muvozanat kerak.</div>
+<h3>Timing shablonlari (-T)</h3>
+<table><tr><th>Shablon</th><th>Nomi</th><th>Xususiyati</th></tr>
+<tr><td>-T0</td><td>paranoid</td><td class="w">Paketlar orasida 5 daqiqa, bittadan — IDS dan qochish</td></tr>
+<tr><td>-T1</td><td>sneaky</td><td class="w">15 soniya oraliq — IDS dan qochish</td></tr>
+<tr><td>-T2</td><td>polite</td><td class="w">0.4 s oraliq — tarmoqni kam yuklaydi</td></tr>
+<tr><td>-T3</td><td>normal</td><td class="w">Standart</td></tr>
+<tr><td>-T4</td><td>aggressive</td><td class="w">Tez va ishonchli tarmoq uchun (max-rtt 1250ms, retries 6). Lablarda ko'p ishlatiladi</td></tr>
+<tr><td>-T5</td><td>insane</td><td class="w">Juda tez (max-rtt 300ms, retries 2) — natija yo'qolishi mumkin, IDS ni yoqadi</td></tr></table>
+<h3>Aniq sozlamalar</h3>
+<table><tr><th>Opsiya</th><th>Ta'rif</th></tr>
+<tr><td>--min-rate &lt;n&gt;</td><td class="w">Soniyasiga kamida n paket</td></tr>
+<tr><td>--max-rate &lt;n&gt;</td><td class="w">Soniyasiga ko'pi bilan n paket (rate-limit / IDS dan qochish)</td></tr>
+<tr><td>--initial-rtt-timeout &lt;t&gt;</td><td class="w">Boshlang'ich javob kutish vaqti (standart 1s)</td></tr>
+<tr><td>--min-rtt-timeout / --max-rtt-timeout</td><td class="w">RTT chegaralari</td></tr>
+<tr><td>--max-retries &lt;n&gt;</td><td class="w">Javobsiz portga qayta urinish soni (standart 10). 0 = tez, lekin port yo'qolishi mumkin</td></tr>
+<tr><td>--host-timeout &lt;t&gt;</td><td class="w">Bitta hostga ajratilgan maksimal vaqt</td></tr>
+<tr><td>--scan-delay / --max-scan-delay &lt;t&gt;</td><td class="w">Paketlar orasidagi kechikish</td></tr>
+<tr><td>--min-hostgroup / --max-hostgroup &lt;n&gt;</td><td class="w">Bir vaqtda skan qilinadigan hostlar guruhi</td></tr>
+<tr><td>--min-parallelism / --max-parallelism &lt;n&gt;</td><td class="w">Parallel probe soni</td></tr>
+<tr><td>--defeat-rst-ratelimit</td><td class="w">RST rate-limit'ga moslashmaslik (tezroq, yopiq/filtrlangan aralashishi mumkin)</td></tr>
+<tr><td>--defeat-icmp-ratelimit</td><td class="w">UDP skanda ICMP rate-limit'ni e'tiborsiz qoldirish</td></tr></table>
+<p class="small">Vaqt birliklari: <code>ms</code>, <code>s</code>, <code>m</code>, <code>h</code> — masalan <code>--host-timeout 30m</code>.</p>
+<h3>Modul misollari (taqqoslash)</h3>
+<pre><span class="c"># RTT ni kamaytirish</span>
+sudo nmap 10.129.2.0/24 -F --initial-rtt-timeout 50ms --max-rtt-timeout 100ms
+<span class="c"># Qayta urinishsiz</span>
+sudo nmap 10.129.2.0/24 -F --max-retries 0
+<span class="c"># Minimal tezlik</span>
+sudo nmap 10.129.2.0/24 -F -oN tnet.minrate300 --min-rate 300
+<span class="c"># Insane</span>
+sudo nmap 10.129.2.0/24 -F -oN tnet.T5 -T 5
+<span class="c"># Natijalarni solishtirish</span>
+cat tnet.default | grep "/tcp" | wc -l ;  cat tnet.T5 | grep "/tcp" | wc -l</pre>
+<div class="warn">Tez skan bilan topilgan portlar soni sekin skandagidan <b>kam</b> bo'lishi mumkin. Muhim targetda avval tez (<code>--min-rate</code>), keyin topilgan portlarga sekin va chuqur skan qiling.</div>
+
+<!-- ================================================================ -->
+<h2>10. Firewall / IDS / IPS Evasion</h2>
+<div class="def"><b>Firewall</b> — qoidalar asosida paketlarni o'tkazadi, tashlaydi (drop) yoki rad etadi (reject). <b>IDS</b> (Intrusion Detection System) — trafikni tahlil qilib hujumni <b>aniqlaydi</b> va xabar beradi. <b>IPS</b> (Prevention) — aniqlab, <b>bloklaydi</b>. Evasion — skanni shu himoyalardan o'tkazish yoki sezdirmaslik usullari.</div>
+<table><tr><th>Opsiya</th><th>Ta'rif</th></tr>
+<tr><td>-sA</td><td class="w">ACK skan: firewall stateful/stateless ekanini va qoidalarini aniqlash (unfiltered vs filtered)</td></tr>
+<tr><td>-f</td><td class="w">Paketlarni 8 baytlik fragmentlarga bo'lish (ikki marta <code>-ff</code> = 16)</td></tr>
+<tr><td>--mtu &lt;n&gt;</td><td class="w">Fragment o'lchami (8 ga karrali)</td></tr>
+<tr><td>-D &lt;d1,d2,ME,...&gt;</td><td class="w">Decoy: soxta manba IP lar orasida sizning IP (ME) yashirinadi. <code>-D RND:5</code> = 5 tasodifiy</td></tr>
+<tr><td>-S &lt;IP&gt;</td><td class="w">Manba IP ni soxtalashtirish (javoblar sizga kelmaydi; ko'pincha <code>-e</code> bilan)</td></tr>
+<tr><td>-e &lt;interfeys&gt;</td><td class="w">Paketlar qaysi interfeysdan chiqsin (tun0, eth0)</td></tr>
+<tr><td>-g / --source-port &lt;port&gt;</td><td class="w">Manba port. <b>53</b> (DNS) yoki 20, 80, 88 ga ishonadigan firewall qoidalarini aylanib o'tish</td></tr>
+<tr><td>--data &lt;hex&gt;</td><td class="w">Paketga hex payload qo'shish</td></tr>
+<tr><td>--data-string &lt;matn&gt;</td><td class="w">Paketga matn payload qo'shish</td></tr>
+<tr><td>--data-length &lt;n&gt;</td><td class="w">Tasodifiy n bayt qo'shish (standart o'lchamli paket imzosini buzish)</td></tr>
+<tr><td>--ttl &lt;n&gt;</td><td class="w">IP TTL qiymatini o'rnatish</td></tr>
+<tr><td>--ip-options &lt;opt&gt;</td><td class="w">IP opsiyalari (source routing va h.k.)</td></tr>
+<tr><td>--spoof-mac &lt;MAC|vendor|0&gt;</td><td class="w">MAC manzilni soxtalashtirish (0 = tasodifiy)</td></tr>
+<tr><td>--badsum</td><td class="w">Noto'g'ri checksum — javob kelsa, oradagi qurilma (firewall/IDS) paketni tekshirmayapti</td></tr>
+<tr><td>--proxies &lt;url1,...&gt;</td><td class="w">HTTP/SOCKS4 proxy orqali ulanish (faqat -sT va NSE ning bir qismi)</td></tr>
+<tr><td>--randomize-hosts</td><td class="w">Hostlar tartibini aralashtirish</td></tr>
+<tr><td>-T0 / -T1, --scan-delay, --max-rate</td><td class="w">Sekin skan — IDS chegarasidan pastda qolish</td></tr>
+<tr><td>--dns-servers</td><td class="w">DNS so'rovlarni ishonchli/ichki DNS orqali yuborish</td></tr></table>
+<h3>Modul misollari</h3>
+<pre><span class="c"># Firewall qoidalarini aniqlash: SYN va ACK ni solishtirish</span>
+sudo nmap 10.129.2.28 -p 21,22,25 -sS -Pn -n --disable-arp-ping --packet-trace
+sudo nmap 10.129.2.28 -p 21,22,25 -sA -Pn -n --disable-arp-ping --packet-trace
+<span class="c"># Decoy bilan</span>
+sudo nmap 10.129.2.28 -p 80 -sS -Pn -n --disable-arp-ping --packet-trace -D RND:5
+<span class="c"># Boshqa manba IP dan (firewall faqat ma'lum IP ga ruxsat bersa)</span>
+sudo nmap 10.129.2.28 -n -Pn -p 445 -O -S 10.129.2.200 -e tun0
+<span class="c"># DNS port (53) dan skan — filtered port ochiladi</span>
+sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace --source-port 53
+<span class="c"># Shu portga manba port 53 bilan ulanish</span>
+ncat -nv --source-port 53 10.129.2.28 50000</pre>
+<h3>IDS/IPS ni aniqlash taktikasi</h3>
+<p>Bir nechta VPS/IP dan skan qiling: bitta IP bloklansa — IPS bor. Agressiv skandan keyin ulanish yo'qolsa — IPS ishladi. Shuning uchun real ishda <b>sekin, aniq portlarga, kam shovqin bilan</b> skan qilinadi.</p>
+<div class="tip"><b>DNS proxying:</b> ko'p tashkilotlar DNS (TCP/UDP 53) trafigiga ishonadi. <code>--source-port 53</code> bilan yuborilgan paketlar shunday qoidalardan o'tishi mumkin. <code>--dns-servers</code> bilan ichki DNS ni ko'rsatish DMZ dagi hostlarni topishga yordam beradi.</div>
+
+<!-- ================================================================ -->
+<h2>11. Natijalarni saqlash (Output)</h2>
+<div class="def">Natijani <b>har doim saqlang</b> — keyin solishtirish, hisobot yozish va boshqa vositalarga berish uchun. Nmap 3 asosiy formatda yozadi.</div>
+<table><tr><th>Opsiya</th><th>Format</th><th>Ta'rif</th></tr>
+<tr><td>-oN &lt;f&gt;</td><td>Normal</td><td class="w"><code>.nmap</code> — ekrandagi kabi, odam o'qishi uchun</td></tr>
+<tr><td>-oG &lt;f&gt;</td><td>Grepable</td><td class="w"><code>.gnmap</code> — har host bir qatorda, grep/awk uchun</td></tr>
+<tr><td>-oX &lt;f&gt;</td><td>XML</td><td class="w"><code>.xml</code> — boshqa vositalar (Metasploit, HTML hisobot) uchun</td></tr>
+<tr><td>-oA &lt;nom&gt;</td><td>Hammasi</td><td class="w">Uchala formatni birdan: nom.nmap, nom.gnmap, nom.xml</td></tr>
+<tr><td>-oS &lt;f&gt;</td><td>Script kiddie</td><td class="w">Hazil formati (amaliy foydasi yo'q)</td></tr>
+<tr><td>-v / -vv</td><td>Verbose</td><td class="w">Ko'proq ma'lumot, ochiq portlarni darhol chiqarish</td></tr>
+<tr><td>-d / -dd</td><td>Debug</td><td class="w">Debug ma'lumot</td></tr>
+<tr><td>--open</td><td></td><td class="w">Faqat ochiq (yoki ehtimoliy ochiq) portlarni ko'rsatish</td></tr>
+<tr><td>--reason</td><td></td><td class="w">Har port holatining sababi</td></tr>
+<tr><td>--append-output</td><td></td><td class="w">Faylni ustidan yozmasdan qo'shib borish</td></tr>
+<tr><td>--resume &lt;f&gt;</td><td></td><td class="w">To'xtab qolgan skanni davom ettirish (-oN/-oG fayldan)</td></tr>
+<tr><td>--stylesheet &lt;url&gt; / --webxml / --no-stylesheet</td><td></td><td class="w">XML uchun XSL uslub fayli</td></tr>
+<tr><td>--noninteractive</td><td></td><td class="w">Klaviatura bilan boshqarishni o'chirish</td></tr></table>
+<pre><span class="c"># Uchala formatda saqlash</span>
+sudo nmap 10.129.2.28 -p- -oA target
+<span class="c"># XML dan chiroyli HTML hisobot</span>
+xsltproc target.xml -o target.html</pre>
+
+<!-- ================================================================ -->
+<h2>12. Boshqa foydali opsiyalar</h2>
+<table><tr><th>Opsiya</th><th>Ta'rif</th></tr>
+<tr><td>-6</td><td class="w">IPv6 skan (link-local uchun interfeys: <code>fe80::1%eth0</code>)</td></tr>
+<tr><td>-A</td><td class="w">-O -sV -sC --traceroute</td></tr>
+<tr><td>--datadir &lt;papka&gt;</td><td class="w">Nmap ma'lumot fayllari joyi</td></tr>
+<tr><td>--send-eth / --send-ip</td><td class="w">Ethernet yoki IP darajasida yuborish</td></tr>
+<tr><td>--privileged / --unprivileged</td><td class="w">Root huquqi bor/yo'q deb hisoblash</td></tr>
+<tr><td>--iflist</td><td class="w">Interfeyslar va marshrutlar ro'yxati</td></tr>
+<tr><td>-V</td><td class="w">Nmap versiyasi</td></tr>
+<tr><td>-h</td><td class="w">Qisqa yordam; to'liq: <code>man nmap</code></td></tr></table>
+
+<!-- ================================================================ -->
+<h2>13. Skan paytida klavishlar</h2>
+<table><tr><th>Klavish</th><th>Vazifasi</th></tr>
+<tr><td>Space / Enter</td><td class="w">Holat (progress, qolgan vaqt)</td></tr>
+<tr><td>v / V</td><td class="w">Verbose oshirish / kamaytirish</td></tr>
+<tr><td>d / D</td><td class="w">Debug oshirish / kamaytirish</td></tr>
+<tr><td>p / P</td><td class="w">Packet trace yoqish / o'chirish</td></tr>
+<tr><td>?</td><td class="w">Yordam</td></tr></table>
+
+<!-- ================================================================ -->
+<h2>14. Tayyor kombinatsiyalar (workflow)</h2>
+<h3>A. Standart pentest yo'li (bitta host)</h3>
+<pre><span class="c"># 1) Tez: barcha TCP portlarni topish</span>
+sudo nmap -p- --min-rate 5000 -Pn -n -T4 10.129.2.28 -oA full_tcp
+<span class="c"># 2) Topilgan portlarni avtomatik olish</span>
+ports=$(grep -oP '\d+(?=/open)' full_tcp.gnmap | sort -un | paste -sd,)
+<span class="c"># 3) Faqat shu portlarga chuqur skan</span>
+sudo nmap -p$ports -sC -sV -O -Pn -n 10.129.2.28 -oA deep
+<span class="c"># 4) UDP top portlar</span>
+sudo nmap -sU --top-ports 100 -sV -Pn -n 10.129.2.28 -oA udp
+<span class="c"># 5) Zaiflik skriptlari</span>
+sudo nmap -p$ports --script vuln -Pn -n 10.129.2.28 -oA vuln</pre>
+<h3>B. Tarmoqni o'rganish (subnet)</h3>
+<pre><span class="c"># Tirik hostlar ro'yxati</span>
+sudo nmap -sn -n 10.129.2.0/24 -oG - | awk '/Up$/{print $2}' &gt; live.txt
+<span class="c"># Ularni top-1000 port bilan</span>
+sudo nmap -iL live.txt -sS -sV --open -T4 -oA net_top1000
+<span class="c"># ICMP bloklangan tarmoqda</span>
+sudo nmap -sn -PE -PS21,22,80,443,445,3389 -PA80 -PU53,161 10.129.2.0/24</pre>
+<h3>C. Sekin va yashirin (IDS bor deb gumon)</h3>
+<pre>sudo nmap -sS -Pn -n -T2 --max-rate 10 -f --data-length 25 -D RND:5 --source-port 53 -p 22,80,443,445 10.129.2.28</pre>
+<h3>D. Firewall qoidalarini o'rganish</h3>
+<pre>sudo nmap -sA -p- -Pn -n --reason 10.129.2.28          <span class="c"># unfiltered vs filtered</span>
+sudo nmap -sS -p 22,80 --badsum -Pn -n 10.129.2.28    <span class="c"># javob kelsa — paket tekshirilmayapti</span>
+sudo nmap -sS -g 53 -p- -Pn -n 10.129.2.28            <span class="c"># 53 dan ruxsat bormi</span></pre>
+<h3>E. Veb serverlar</h3>
+<pre>sudo nmap -p80,443,8000-8100,8443 -sV --script "http-title,http-headers,http-methods,http-robots.txt,http-enum,ssl-cert" 10.129.2.28
+<span class="c"># Nostandart portda http skriptlari ishlashi uchun -sV shart</span></pre>
+<h3>F. Windows/AD host</h3>
+<pre>sudo nmap -p53,88,135,139,389,445,464,636,3268,3389,5985 -sC -sV -Pn 10.129.2.28
+sudo nmap -p445 --script "smb-os-discovery,smb-protocols,smb2-security-mode,smb-enum-shares,smb-enum-users" 10.129.2.28</pre>
+<h3>G. IPv6</h3>
+<pre>sudo nmap -6 -sV -p- fe80::abcd:1234%eth0
+nmap -6 --script targets-ipv6-multicast-echo --script-args newtargets -sn</pre>
+<h3>H. Tez "hammasi bitta" (CTF/lab)</h3>
+<pre>sudo nmap -p- -sC -sV -O -T4 --min-rate 2000 -Pn -n --open --reason -oA all 10.129.2.28</pre>
+
+<!-- ================================================================ -->
+<h2>15. Servislar bo'yicha NSE retseptlari</h2>
+<table><tr><th>Servis (port)</th><th>Buyruq</th></tr>
+<tr><td>FTP (21)</td><td class="w"><code>--script ftp-anon,ftp-syst,ftp-bounce,ftp-vsftpd-backdoor</code></td></tr>
+<tr><td>SSH (22)</td><td class="w"><code>--script ssh2-enum-algos,ssh-hostkey,ssh-auth-methods</code></td></tr>
+<tr><td>SMTP (25/587)</td><td class="w"><code>--script smtp-commands,smtp-enum-users,smtp-open-relay,banner</code></td></tr>
+<tr><td>DNS (53)</td><td class="w"><code>--script dns-nsid,dns-recursion,dns-zone-transfer --script-args dns-zone-transfer.domain=example.htb</code></td></tr>
+<tr><td>HTTP (80/8080)</td><td class="w"><code>--script http-title,http-headers,http-methods,http-enum,http-robots.txt,http-vhosts</code></td></tr>
+<tr><td>HTTP UA</td><td class="w"><code>--script http-title --script-args http.useragent="Mozilla/5.0"</code></td></tr>
+<tr><td>Kerberos (88)</td><td class="w"><code>--script krb5-enum-users --script-args krb5-enum-users.realm=DOMAIN.LOCAL</code></td></tr>
+<tr><td>POP3/IMAP (110/143)</td><td class="w"><code>--script pop3-capabilities,imap-capabilities</code></td></tr>
+<tr><td>RPC (111)</td><td class="w"><code>--script rpcinfo,nfs-ls,nfs-showmount,nfs-statfs</code></td></tr>
+<tr><td>SMB (139/445)</td><td class="w"><code>--script smb-os-discovery,smb-enum-shares,smb-enum-users,smb-protocols,smb-vuln-ms17-010</code></td></tr>
+<tr><td>SNMP (161/udp)</td><td class="w"><code>-sU -p161 --script snmp-info,snmp-sysdescr,snmp-interfaces,snmp-processes,snmp-brute</code><br><code>--script-args snmp-brute.communitiesdb=list.txt</code></td></tr>
+<tr><td>LDAP (389)</td><td class="w"><code>--script ldap-rootdse,ldap-search</code></td></tr>
+<tr><td>HTTPS/TLS (443)</td><td class="w"><code>--script ssl-cert,ssl-enum-ciphers,ssl-heartbleed</code></td></tr>
+<tr><td>MSSQL (1433)</td><td class="w"><code>--script ms-sql-info,ms-sql-ntlm-info,ms-sql-empty-password</code></td></tr>
+<tr><td>Oracle (1521)</td><td class="w"><code>--script oracle-tns-version,oracle-sid-brute</code></td></tr>
+<tr><td>NFS (2049)</td><td class="w"><code>--script nfs-ls,nfs-showmount</code></td></tr>
+<tr><td>MySQL (3306)</td><td class="w"><code>--script mysql-info,mysql-empty-password,mysql-enum</code></td></tr>
+<tr><td>RDP (3389)</td><td class="w"><code>--script rdp-ntlm-info,rdp-enum-encryption</code></td></tr>
+<tr><td>VNC (5900)</td><td class="w"><code>--script vnc-info,realvnc-auth-bypass</code></td></tr>
+<tr><td>WinRM (5985)</td><td class="w"><code>-sV -p5985,5986</code> (http-title bilan)</td></tr>
+<tr><td>Redis (6379)</td><td class="w"><code>--script redis-info</code></td></tr>
+<tr><td>IPMI (623/udp)</td><td class="w"><code>-sU -p623 --script ipmi-version,ipmi-cipher-zero</code></td></tr>
+<tr><td>Rsync (873)</td><td class="w"><code>--script rsync-list-modules</code></td></tr>
+<tr><td>Banner (istalgan)</td><td class="w"><code>--script banner</code></td></tr></table>
+
+<!-- ================================================================ -->
+<h2>16. Natijalarni qayta ishlash</h2>
+<pre><span class="c"># Ochiq portlarni vergul bilan</span>
+grep -oP '\d+(?=/open)' scan.gnmap | sort -un | paste -sd,
+<span class="c"># Port 445 ochiq hostlar</span>
+grep "445/open" scan.gnmap | awk '{print $2}'
+<span class="c"># Tirik hostlar (-sn natijasi)</span>
+grep "Status: Up" scan.gnmap | cut -d" " -f2
+<span class="c"># Normal fayldan servislar</span>
+grep "/tcp" scan.nmap | grep open
+<span class="c"># HTML hisobot</span>
+xsltproc scan.xml -o scan.html
+<span class="c"># Ikki skan farqi (nima o'zgardi)</span>
+ndiff old.xml new.xml
+<span class="c"># Metasploit ga import</span>
+msfconsole -q -x "db_import scan.xml; hosts; services"</pre>
+
+<!-- ================================================================ -->
+<h2>17. Muhim portlar ro'yxati</h2>
+<div class="two"><div>
+<table><tr><th>Port</th><th>Servis</th></tr>
+<tr><td>20/21</td><td>FTP data / control</td></tr>
+<tr><td>22</td><td>SSH</td></tr>
+<tr><td>23</td><td>Telnet</td></tr>
+<tr><td>25 / 465 / 587</td><td>SMTP / SMTPS / submission</td></tr>
+<tr><td>53</td><td>DNS (TCP/UDP)</td></tr>
+<tr><td>67/68 udp</td><td>DHCP</td></tr>
+<tr><td>69 udp</td><td>TFTP</td></tr>
+<tr><td>80 / 443</td><td>HTTP / HTTPS</td></tr>
+<tr><td>88</td><td>Kerberos</td></tr>
+<tr><td>110 / 995</td><td>POP3 / POP3S</td></tr>
+<tr><td>111</td><td>RPCbind</td></tr>
+<tr><td>123 udp</td><td>NTP</td></tr>
+<tr><td>135</td><td>MS RPC</td></tr>
+<tr><td>137-139</td><td>NetBIOS</td></tr>
+<tr><td>143 / 993</td><td>IMAP / IMAPS</td></tr>
+<tr><td>161/162 udp</td><td>SNMP / trap</td></tr>
+<tr><td>389 / 636</td><td>LDAP / LDAPS</td></tr></table>
+</div><div>
+<table><tr><th>Port</th><th>Servis</th></tr>
+<tr><td>445</td><td>SMB</td></tr>
+<tr><td>500 udp</td><td>IKE (IPsec VPN)</td></tr>
+<tr><td>512-514</td><td>r-services (rexec, rlogin, rsh)</td></tr>
+<tr><td>623 udp</td><td>IPMI</td></tr>
+<tr><td>873</td><td>Rsync</td></tr>
+<tr><td>1433</td><td>MSSQL</td></tr>
+<tr><td>1521</td><td>Oracle TNS</td></tr>
+<tr><td>2049</td><td>NFS</td></tr>
+<tr><td>3268/3269</td><td>AD Global Catalog</td></tr>
+<tr><td>3306</td><td>MySQL</td></tr>
+<tr><td>3389</td><td>RDP</td></tr>
+<tr><td>5432</td><td>PostgreSQL</td></tr>
+<tr><td>5900</td><td>VNC</td></tr>
+<tr><td>5985 / 5986</td><td>WinRM HTTP / HTTPS</td></tr>
+<tr><td>6379</td><td>Redis</td></tr>
+<tr><td>8080 / 8443</td><td>Muqobil HTTP / HTTPS</td></tr>
+<tr><td>27017</td><td>MongoDB</td></tr></table>
+</div></div>
+
+<!-- ================================================================ -->
+<h2>18. Xatolar, maslahatlar va CPTS lab yo'li</h2>
+<h3>Ko'p uchraydigan xatolar</h3>
+<table><tr><th>Muammo</th><th>Yechim</th></tr>
+<tr><td>Host "down"</td><td class="w">ICMP bloklangan → <code>-Pn</code> yoki TCP ping <code>-PS</code>/<code>-PA</code></td></tr>
+<tr><td>Port topilmadi</td><td class="w">Standart faqat top-1000 → <code>-p-</code>; UDP ni unutmang (<code>-sU</code>)</td></tr>
+<tr><td>Hamma port filtered</td><td class="w">Firewall → <code>-sA</code> bilan qoidalarni o'rganing, <code>-g 53</code>, <code>-f</code>, boshqa manba IP</td></tr>
+<tr><td>Skan juda sekin</td><td class="w"><code>-n</code>, <code>--min-rate</code>, <code>-T4</code>, <code>--max-retries 1-2</code>, avval portlar, keyin <code>-sV</code></td></tr>
+<tr><td>Versiya chiqmadi</td><td class="w"><code>--version-all</code>, <code>--script banner</code>, qo'lda <code>nc</code>/<code>ncat</code></td></tr>
+<tr><td>NSE http skriptlari ishlamadi</td><td class="w">Nostandart portda <code>-sV</code> qo'shing (servis http ekanini bilishi kerak)</td></tr>
+<tr><td>"requires root"</td><td class="w"><code>sudo</code> bilan ishga tushiring</td></tr>
+<tr><td>Natija yo'qoldi</td><td class="w">Doim <code>-oA</code>; to'xtasa <code>--resume</code></td></tr></table>
+<h3>Oltin qoidalar</h3>
+<ul>
+<li>Avval <b>keng va tez</b> (hostlar, barcha portlar), keyin <b>tor va chuqur</b> (versiya, skriptlar).</li>
+<li>Har doim <code>-oA</code> bilan saqlang, <code>--reason</code> bilan sababni ko'ring.</li>
+<li>Nmap natijasiga ko'r-ko'rona ishonmang — banner va versiyani qo'lda tasdiqlang.</li>
+<li>Agressiv opsiyalar (<code>-T5</code>, <code>--script dos/exploit/brute</code>) servisni buzishi yoki IPS ni yoqishi mumkin.</li>
+<li>Ba'zi virtual tarmoqlar (masalan bridge/conntrack bor laboratoriyalar) holatsiz paketlarni (ACK/FIN/Xmas) o'tkazmaydi — u yerda <code>-sA</code>/<code>-sF</code> natijasi noto'g'ri bo'ladi, SYN/UDP/connect ga tayaning.</li>
+</ul>
+<h3>CPTS "Firewall and IDS/IPS Evasion" lablari bo'yicha fikrlash yo'li</h3>
+<table><tr><th>Lab</th><th>Maqsad va yondashuv</th></tr>
+<tr><td>Easy</td><td class="w">OT nomini aniqlash. Kam shovqin bilan skan: <code>sudo nmap -sS -sV -Pn -n --disable-arp-ping -p 22,80 T</code>, javob bannerlaridan (SSH/HTTP) OT ni o'qing.</td></tr>
+<tr><td>Medium</td><td class="w">DNS server versiyasi. IPS bor — juda tor va sekin skan: <code>sudo nmap -sU -p53 --script dns-nsid -Pn -n T</code> yoki <code>-sSU -p53 -sV</code>.</td></tr>
+<tr><td>Hard</td><td class="w">Firewall ortidagi servis. Filtered portni topish (<code>-p-</code> sekin), so'ng manba port 53 bilan: <code>sudo nmap -sS -p &lt;port&gt; -g 53 -Pn -n T</code> va <code>ncat -nv --source-port 53 T &lt;port&gt;</code> bilan bannerni olish.</td></tr></table>
+<p class="small">Lab ma'lumotlari (IP, port, flag) har safar boshqacha — yuqoridagilar faqat yondashuv.</p>
+
+<h3>Eng qisqa "esda tut" ro'yxati</h3>
+<pre>nmap -sn NET                 <span class="c"># kim tirik</span>
+nmap -p- --min-rate 5000 T   <span class="c"># qaysi portlar</span>
+nmap -sC -sV -p PORTS T      <span class="c"># nima ishlayapti</span>
+nmap -sU --top-ports 100 T   <span class="c"># UDP</span>
+nmap -O T                    <span class="c"># qaysi OT</span>
+nmap --script vuln -p PORTS T <span class="c"># zaifliklar</span>
+nmap -sA / -g 53 / -f / -D   <span class="c"># firewall</span>
+-oA name  --reason  -Pn -n   <span class="c"># doimiy hamrohlar</span></pre>
+</body></html>

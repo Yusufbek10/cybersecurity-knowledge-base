@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attacking Web Applications with Ffuf — To'liq Cheat Sheet</title>
+<style>
+:root{
+  --bg:#0b0e14; --panel:#131826; --panel2:#0f1420; --border:#232a3d;
+  --text:#dbe2ef; --muted:#8a94ac; --accent:#4fd1c5; --accent2:#7c9cff;
+  --warn:#f0b429; --danger:#ff6b6b; --ok:#6bdc8f; --code:#0d1117;
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  margin:0; line-height:1.6;
+}
+header{
+  position:sticky; top:0; z-index:100; background:linear-gradient(180deg,var(--panel),var(--panel2));
+  border-bottom:1px solid var(--border); padding:18px 24px;
+}
+header h1{margin:0 0 4px 0; font-size:26px; color:var(--accent);}
+header p{margin:0; color:var(--muted); font-size:14px;}
+.bar{
+  position:sticky; top:78px; z-index:99; background:var(--panel2); border-bottom:1px solid var(--border);
+  padding:10px 24px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+}
+#search{
+  flex:1; min-width:200px; background:var(--code); border:1px solid var(--border); color:var(--text);
+  padding:9px 14px; border-radius:8px; font-size:14px; outline:none;
+}
+#search:focus{border-color:var(--accent);}
+.btn{
+  background:var(--panel); border:1px solid var(--border); color:var(--text); padding:9px 14px;
+  border-radius:8px; cursor:pointer; font-size:13px; transition:.15s;
+}
+.btn:hover{border-color:var(--accent); color:var(--accent);}
+nav.toc{
+  position:sticky; top:138px; z-index:98; background:var(--bg); border-bottom:1px solid var(--border);
+  padding:10px 24px; display:flex; gap:8px; flex-wrap:wrap; font-size:12.5px;
+}
+nav.toc a{
+  color:var(--muted); text-decoration:none; padding:5px 10px; border:1px solid var(--border);
+  border-radius:20px; white-space:nowrap;
+}
+nav.toc a:hover{color:var(--accent); border-color:var(--accent);}
+main{max-width:1150px; margin:0 auto; padding:24px;}
+.card{
+  background:var(--panel); border:1px solid var(--border); border-radius:12px; margin-bottom:16px;
+  overflow:hidden;
+}
+.card summary{
+  cursor:pointer; padding:16px 20px; font-size:17px; font-weight:600; list-style:none;
+  display:flex; align-items:center; gap:10px; user-select:none;
+}
+.card summary::-webkit-details-marker{display:none;}
+.card summary:before{
+  content:"▸"; color:var(--accent); transition:.2s; display:inline-block;
+}
+.card[open] summary:before{transform:rotate(90deg);}
+.card .num{color:var(--accent2); font-weight:700;}
+.cardbody{padding:0 20px 20px 20px;}
+.legend{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;}
+.tag{
+  padding:3px 10px; border-radius:20px; font-size:11.5px; font-weight:600; border:1px solid;
+}
+.tag.get{color:var(--ok); border-color:var(--ok); background:rgba(107,220,143,.08);}
+.tag.post{color:var(--accent2); border-color:var(--accent2); background:rgba(124,156,255,.08);}
+.tag.danger{color:var(--danger); border-color:var(--danger); background:rgba(255,107,107,.08);}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px;}
+th,td{border:1px solid var(--border); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--panel2); color:var(--accent);}
+tr:nth-child(even){background:rgba(255,255,255,.015);}
+.codebox{
+  position:relative; background:var(--code); border:1px solid var(--border); border-radius:8px;
+  margin:12px 0;
+}
+.codebox pre{
+  margin:0; padding:14px 46px 14px 14px; overflow-x:auto; font-family:'Consolas','Cascadia Code',monospace;
+  font-size:13px; color:#c9d1d9; white-space:pre-wrap; word-break:break-word;
+}
+.cp{
+  position:absolute; top:8px; right:8px; background:var(--panel); border:1px solid var(--border);
+  color:var(--muted); padding:4px 8px; border-radius:6px; cursor:pointer; font-size:11px;
+}
+.cp:hover{color:var(--accent); border-color:var(--accent);}
+.warn,.tip,.info{
+  padding:12px 16px; border-radius:8px; margin:12px 0; font-size:13.5px; border-left:4px solid;
+}
+.warn{background:rgba(255,107,107,.08); border-color:var(--danger);}
+.tip{background:rgba(107,220,143,.08); border-color:var(--ok);}
+.info{background:rgba(124,156,255,.08); border-color:var(--accent2);}
+.toast{
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0;
+  background:var(--accent); color:#06231f; padding:10px 20px; border-radius:8px; font-weight:600;
+  transition:.25s; pointer-events:none; z-index:999;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.hidden{display:none !important;}
+footer{text-align:center; color:var(--muted); padding:30px; font-size:13px;}
+a{color:var(--accent2);}
+code{background:var(--code); padding:2px 6px; border-radius:4px; font-size:.92em; color:#f0b429;}
+ul,ol{padding-left:22px;}
+li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+<header>
+<h1>⚡ Attacking Web Applications with Ffuf — To'liq Cheat Sheet</h1>
+<p>Directory/file/extension fuzzing, recursive scan, VHost va subdomen fuzzing, GET/POST parametr va qiymat fuzzing, filtrlash. HTB "Attacking Web Applications with Ffuf" moduli asosida.</p>
+</header>
+
+<div class="bar">
+  <input id="search" type="text" placeholder="🔍 Qidirish: masalan 'recursion', 'vhost', 'filter', 'POST', '-fs'...">
+  <button class="btn" onclick="openAll()">Hammasini ochish</button>
+  <button class="btn" onclick="closeAll()">Hammasini yopish</button>
+</div>
+
+<nav class="toc">
+  <a href="#s1">1. Fuzzing nima</a>
+  <a href="#s2">2. Wordlistlar</a>
+  <a href="#s3">3. Directory fuzzing</a>
+  <a href="#s4">4. Extension fuzzing</a>
+  <a href="#s5">5. Page fuzzing</a>
+  <a href="#s6">6. Recursive fuzzing</a>
+  <a href="#s7">7. hosts fayli</a>
+  <a href="#s8">8. Subdomain fuzzing</a>
+  <a href="#s9">9. VHost fuzzing</a>
+  <a href="#s10">10. Filtrlash/Matching</a>
+  <a href="#s11">11. GET parametr fuzzing</a>
+  <a href="#s12">12. POST parametr fuzzing</a>
+  <a href="#s13">13. Qiymat fuzzing</a>
+  <a href="#s14">14. Qo'shimcha flaglar</a>
+  <a href="#s15">15. Pentest retseptlari</a>
+  <a href="#s16">16. Manbalar</a>
+</nav>
+
+<main>
+
+<details class="card" id="s1" open>
+<summary><span class="num">1.</span> Fuzzing nima va nega ffuf?</summary>
+<div class="cardbody">
+<p><b>Fuzzing</b> — interfeysga turli xil foydalanuvchi kiritmalarini yuborib, uning reaktsiyasini o'rganish testlash texnikasi. SQLi fuzzing'da maxsus belgilar, buffer overflow fuzzing'da uzunlashtirilgan satrlar yuboriladi. Web fuzzing'da esa oldindan tayyorlangan so'z ro'yxati (wordlist) asosida server qaysi so'rovlarga "mavjud" (masalan 200 OK) javob berishini aniqlaymiz.</p>
+<p><b>ffuf</b> (Fuzz Faster U Fool) — Go tilida yozilgan, juda tezkor (soniyada minglab so'rov) web fuzzing vositasi. HTB PwnBox'da oldindan o'rnatilgan.</p>
+<div class="codebox"><button class="cp">Copy</button><pre># O'rnatish (agar kerak bo'lsa)
+sudo apt install ffuf -y
+# yoki GitHub repodan: github.com/ffuf/ffuf
+
+ffuf -h</pre></div>
+<p>Asosiy mantiq: wordlistdagi har bir so'z URL/header/body ichidagi <code>FUZZ</code> keyword o'rniga qo'yib yuboriladi; javob status-kodi (standart: <code>200,204,301,302,307,401,403</code>) mos kelsa — natija deb hisoblanadi.</p>
+<div class="warn">⚠️ Thread sonini (<code>-t</code>) haddan oshirib yuborish (masalan 200+) nishonni Denial-of-Service holatiga olib kelishi yoki o'zingizning internet ulanishingizni to'xtatib qo'yishi mumkin. Faqat ruxsat etilgan nishonlarda ehtiyotkorlik bilan ishlating.</div>
+</div>
+</details>
+
+<details class="card" id="s2">
+<summary><span class="num">2.</span> Wordlistlar — SecLists</summary>
+<div class="cardbody">
+<p>Yaxshi wordlist — muvaffaqiyatning yarmi. Eng mashhur to'plam — <b>SecLists</b>, PwnBox'da <code>/opt/useful/seclists/</code> (ba'zi versiyalarda <code>/usr/share/seclists/</code>) yo'lida.</p>
+<table>
+<tr><th>Yo'l</th><th>Qachon ishlatiladi</th></tr>
+<tr><td><code>Discovery/Web-Content/directory-list-2.3-small.txt</code></td><td>Papka/direktoriya fuzzing (tez, keng tarqalgan)</td></tr>
+<tr><td><code>Discovery/Web-Content/directory-list-2.3-medium.txt</code></td><td>Chuqurroq papka qidiruvi</td></tr>
+<tr><td><code>Discovery/Web-Content/web-extensions.txt</code></td><td>Fayl kengaytmalarini fuzz qilish (.php, .asp, .html...)</td></tr>
+<tr><td><code>Discovery/Web-Content/burp-parameter-names.txt</code></td><td>GET/POST parametr nomlarini fuzz qilish</td></tr>
+<tr><td><code>Discovery/DNS/subdomains-top1million-5000.txt</code></td><td>Subdomen/VHost fuzzing (tez)</td></tr>
+<tr><td><code>Discovery/DNS/subdomains-top1million-110000.txt</code></td><td>Chuqur subdomen/VHost fuzzing</td></tr>
+</table>
+<div class="codebox"><button class="cp">Copy</button><pre>locate directory-list-2.3-small.txt
+# /opt/useful/seclists/Discovery/Web-Content/directory-list-2.3-small.txt</pre></div>
+<div class="tip">💡 Ba'zi wordlistlar boshida copyright izohlari bo'ladi (masalan <code>#</code> bilan boshlanadigan qatorlar) — bu "noise" yaratadi. <code>-ic</code> flagi (<b>ignore comments</b>) bunday qatorlarni wordlistdan avtomatik olib tashlaydi.</div>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w wordlist.txt -u http://target/FUZZ -ic</pre></div>
+</div>
+</details>
+
+<details class="card" id="s3">
+<summary><span class="num">3.</span> Directory Fuzzing — papka qidiruvi</summary>
+<div class="cardbody">
+<p>Wordlistga keyword biriktiramiz (<code>:FUZZ</code>), so'ng URL ichida papka o'rnida <code>FUZZ</code> qo'yamiz.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w /opt/useful/seclists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ \
+  -u http://SERVER_IP:PORT/FUZZ</pre></div>
+<p>Natija misoli: <code>blog [Status: 301, Size: 326, Words: 20, Lines: 10]</code> — bu <code>/blog</code> direktoriyasi mavjudligini bildiradi (301 — ko'pincha trailing-slash redirect).</p>
+<div class="info">ℹ️ ~90 000 so'zli wordlist bilan ham ffuf ko'pincha 10 soniyadan kam vaqtda ishni tugatadi (minglab so'rov/soniya tezlik bilan).</div>
+<div class="tip">💡 Tezlikni oshirish uchun <code>-t 200</code> (thread soni) ishlatish mumkin, lekin bu tavsiya etilmaydi — ayniqsa masofaviy nishonlarda DoS xavfi bor.</div>
+</div>
+</details>
+
+<details class="card" id="s4">
+<summary><span class="num">4.</span> Extension Fuzzing — fayl kengaytmasini aniqlash</summary>
+<div class="cardbody">
+<p>Papka topilgandan so'ng, qaysi fayl turi (<code>.php</code>, <code>.aspx</code>, <code>.html</code>...) ishlatilayotganini bilish kerak. Server headeridan taxmin qilish mumkin (Apache → ko'pincha PHP, IIS → ASP/ASPX), lekin amaliy usul — <code>index.*</code> faylini fuzz qilish.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w /opt/useful/seclists/Discovery/Web-Content/web-extensions.txt:FUZZ \
+  -u http://SERVER_IP:PORT/blog/indexFUZZ</pre></div>
+<p>Natija: <code>.php [Status: 200, ...]</code> — demak sayt PHP'da yozilgan, keyingi fuzzing uchun <code>.php</code> kengaytmasidan foydalanamiz.</p>
+<div class="info">ℹ️ <code>web-extensions.txt</code> wordlistida nuqta (<code>.</code>) allaqachon bor — <code>index</code> dan keyin qo'shimcha nuqta qo'shmang.</div>
+</div>
+</details>
+
+<details class="card" id="s5">
+<summary><span class="num">5.</span> Page Fuzzing — fayl/sahifa qidiruvi</summary>
+<div class="cardbody">
+<p>Kengaytma aniqlangach, papka ichidagi fayl nomlarini fuzz qilamiz — xuddi directory fuzzing kabi, lekin kengaytmani qo'shib.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w /opt/useful/seclists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ \
+  -u http://SERVER_IP:PORT/blog/FUZZ.php</pre></div>
+<p>Natija: <code>index [Status: 200, Size: 0, ...]</code> va boshqa fayllar (masalan <code>admin</code>) — turli o'lcham/tarkib bilan topilishi mumkin.</p>
+</div>
+</details>
+
+<details class="card" id="s6">
+<summary><span class="num">6.</span> Recursive Fuzzing — avtomatik chuqur skan</summary>
+<div class="cardbody">
+<p>Ko'plab papka/subpapkalarni qo'lda birma-bir fuzz qilish o'rniga, <b>recursive fuzzing</b> yangi topilgan har bir papka ichida avtomatik yangi skan boshlaydi.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w /opt/useful/seclists/Discovery/Web-Content/directory-list-2.3-small.txt:FUZZ \
+  -u http://SERVER_IP:PORT/FUZZ \
+  -recursion -recursion-depth 1 \
+  -e .php -v</pre></div>
+<table>
+<tr><th>Flag</th><th>Vazifasi</th></tr>
+<tr><td><code>-recursion</code></td><td>Rekursiv skanni yoqadi</td></tr>
+<tr><td><code>-recursion-depth</code></td><td>Maksimal chuqurlik (0 = cheksiz; 1 = faqat to'g'ridan-to'g'ri subpapkalar)</td></tr>
+<tr><td><code>-e .php</code></td><td>Har bir so'zga qo'shimcha qo'shiladigan kengaytma(lar)</td></tr>
+<tr><td><code>-v</code></td><td>To'liq URL'larni chiqarish (qaysi fayl qaysi papkada ekanini aniq ko'rish uchun)</td></tr>
+</table>
+<div class="warn">⚠️ Chuqur papka daraxtlari (masalan <code>/login/user/content/uploads/</code>) skan vaqtini keskin oshirishi mumkin — har doim <code>-recursion-depth</code> bilan chegaralang.</div>
+</div>
+</details>
+
+<details class="card" id="s7">
+<summary><span class="num">7.</span> /etc/hosts — nishon domenini bog'lash</summary>
+<div class="cardbody">
+<p>HTB labdagi nishonlar odatda ommaviy DNS yozuviga ega emas (masalan <code>academy.htb</code>). Brauzer bunday domenni avval <code>/etc/hosts</code>'dan, keyin ommaviy DNS'dan qidiradi — ikkalasida ham topolmasa, ulanib bo'lmaydi.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>sudo sh -c 'echo "SERVER_IP academy.htb" >> /etc/hosts'</pre></div>
+<div class="tip">💡 Sahifa kontentida (masalan "Admin panel moved to academy.htb") yangi domen nomi ko'rinsa — darhol <code>/etc/hosts</code>'ga qo'shing, aks holda brauzer/curl ulana olmaydi.</div>
+</div>
+</details>
+
+<details class="card" id="s8">
+<summary><span class="num">8.</span> Subdomain Fuzzing — ommaviy subdomenlar</summary>
+<div class="cardbody">
+<p>Subdomen — asosiy domen ostidagi mustaqil sayt (masalan <code>photos.google.com</code>). ffuf URL hostname qismida <code>FUZZ</code> qo'yib, ommaviy DNS orqali qaysi subdomenlar mavjudligini tekshiradi.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w /opt/useful/seclists/Discovery/DNS/subdomains-top1million-5000.txt:FUZZ \
+  -u https://FUZZ.inlanefreight.com/</pre></div>
+<p>Natija: <code>support</code>, <code>blog</code>, <code>www</code> kabi subdomenlar — har biri ommaviy DNS yozuviga ega bo'lgani uchun topiladi.</p>
+<div class="warn">⚠️ Agar nishon domenida ommaviy DNS yozuvi bo'lmasa (masalan faqat <code>/etc/hosts</code>'ga qo'shilgan <code>academy.htb</code>), subdomain fuzzing <b>hech narsa topa olmaydi</b> — bu subdomen yo'qligini emas, faqat ommaviy emasligini bildiradi. Bunday holatda 9-bo'limdagi VHost fuzzing kerak bo'ladi.</div>
+</div>
+</details>
+
+<details class="card" id="s9">
+<summary><span class="num">9.</span> VHost Fuzzing — ommaviy bo'lmagan subdomenlar</summary>
+<div class="cardbody">
+<p>VHost — bir xil IP'da joylashgan "subdomen" bo'lib, ommaviy DNS yozuviga ega bo'lishi shart emas. VHost'ni topish uchun <code>/etc/hosts</code>'ga butun wordlistni yozish o'rniga, <b>Host header'ni</b> fuzz qilamiz.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w /opt/useful/seclists/Discovery/DNS/subdomains-top1million-5000.txt:FUZZ \
+  -u http://academy.htb:PORT/ \
+  -H 'Host: FUZZ.academy.htb'</pre></div>
+<div class="warn">⚠️ Bu so'rov har doim bir xil IP/portga boradi (faqat Host header o'zgaradi), shuning uchun noto'g'ri VHost'lar ham ko'pincha bir xil "standart" javob (masalan 200 OK, Size: 900) qaytaradi — status-kod bilan filtrlash yetarli emas, <b>javob o'lchami</b> bo'yicha filtrlash kerak (10-bo'lim).</div>
+<p>To'g'ri VHost topilgach, uni ham <code>/etc/hosts</code>'ga qo'shib, to'g'ridan-to'g'ri brauzerda ochish mumkin:</p>
+<div class="codebox"><button class="cp">Copy</button><pre>sudo sh -c 'echo "SERVER_IP admin.academy.htb" >> /etc/hosts'</pre></div>
+</div>
+</details>
+
+<details class="card" id="s10">
+<summary><span class="num">10.</span> Filtrlash va Matching (-mc/-fc/-fs/-fw/-fl/-fr)</summary>
+<div class="cardbody">
+<p>ffuf standart holatda status-kod bo'yicha filtrlaydi (404'ni chiqarib tashlaydi, qolganini ko'rsatadi). Ammo ko'p so'rov 200 qaytarsa (masalan VHost fuzzing'da), boshqa mezon kerak bo'ladi.</p>
+<table>
+<tr><th>Matcher (ko'rsatish)</th><th>Filter (chiqarib tashlash)</th><th>Mezon</th></tr>
+<tr><td><code>-mc</code></td><td><code>-fc</code></td><td>HTTP status-kod</td></tr>
+<tr><td><code>-ms</code></td><td><code>-fs</code></td><td>Javob o'lchami (bayt)</td></tr>
+<tr><td><code>-mw</code></td><td><code>-fw</code></td><td>So'zlar soni</td></tr>
+<tr><td><code>-ml</code></td><td><code>-fl</code></td><td>Qatorlar soni</td></tr>
+<tr><td><code>-mr</code></td><td><code>-fr</code></td><td>Regex</td></tr>
+</table>
+<div class="codebox"><button class="cp">Copy</button><pre># Standart ("noto'g'ri") javob o'lchami 900 bayt ekanligini bilsak,
+# uni filtrlab, faqat haqiqiy topilmalarni ko'ramiz:
+ffuf -w wordlist.txt:FUZZ -u http://academy.htb:PORT/ \
+  -H 'Host: FUZZ.academy.htb' -fs 900</pre></div>
+<div class="tip">💡 Avval mavjud bo'lmagan nom bilan bitta so'rov yuborib "standart" javob o'lchamini aniqlang (kalibrlash), keyin shu o'lchamni <code>-fs</code> bilan filtrlang. ffuf'ning yangiroq versiyalarida <code>-ac</code> (auto-calibrate) flagi ham shu ishni avtomatik bajaradi.</div>
+</div>
+</details>
+
+<details class="card" id="s11">
+<summary><span class="num">11.</span> GET Parameter Fuzzing</summary>
+<div class="cardbody">
+<div class="legend"><span class="tag get">GET</span></div>
+<p>GET parametrlar URL'da <code>?</code> belgisidan keyin yuboriladi: <code>?param1=key</code>. Parametr <b>nomini</b> fuzz qilish uchun:</p>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w /opt/useful/seclists/Discovery/Web-Content/burp-parameter-names.txt:FUZZ \
+  -u http://admin.academy.htb:PORT/admin/admin.php?FUZZ=key \
+  -fs xxx</pre></div>
+<div class="tip">💡 Parametr fuzzing yashirin, hujjatlashtirilmagan (undocumented) parametrlarni ochib berishi mumkin — bunday parametrlar odatda kamroq test qilingan va kamroq himoyalangan bo'ladi, shuning uchun boshqa modullardagi (SQLi, XSS, IDOR) zaifliklarni tekshirish uchun ustuvor nishon hisoblanadi.</div>
+</div>
+</details>
+
+<details class="card" id="s12">
+<summary><span class="num">12.</span> POST Parameter Fuzzing</summary>
+<div class="cardbody">
+<div class="legend"><span class="tag post">POST</span></div>
+<p>POST ma'lumotlari URL'da emas, so'rov tanasida (body) yuboriladi. ffuf'da <code>-X POST</code> + <code>-d</code> (data) flaglari ishlatiladi.</p>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w /opt/useful/seclists/Discovery/Web-Content/burp-parameter-names.txt:FUZZ \
+  -u http://admin.academy.htb:PORT/admin/admin.php \
+  -X POST -d 'FUZZ=key' \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -fs xxx</pre></div>
+<div class="info">ℹ️ PHP backendlar odatda faqat <code>application/x-www-form-urlencoded</code> Content-Type'ni qabul qiladi — buni <code>-H</code> bilan aniq ko'rsatish shart, aks holda server POST ma'lumotini to'g'ri parslamasligi mumkin.</div>
+<p>Topilgan parametrni <code>curl</code> bilan qo'lda tekshirish:</p>
+<div class="codebox"><button class="cp">Copy</button><pre>curl http://admin.academy.htb:PORT/admin/admin.php -X POST -d 'id=key' \
+  -H 'Content-Type: application/x-www-form-urlencoded'
+# <div class='center'><p>Invalid id!</p></div>  <- parametr ishladi, qiymat noto'g'ri</pre></div>
+</div>
+</details>
+
+<details class="card" id="s13">
+<summary><span class="num">13.</span> Value Fuzzing — qiymatlarni fuzz qilish</summary>
+<div class="cardbody">
+<p>Ishlaydigan parametr (masalan <code>id</code>) topilgach, endi <b>to'g'ri qiymatni</b> topish kerak. Ko'p hollarda tayyor wordlist yo'q — o'zingiz custom wordlist yaratishingiz kerak bo'ladi.</p>
+<div class="codebox"><button class="cp">Copy</button><pre># 1-1000 oralig'idagi raqamli wordlist yaratish (id parametri uchun)
+for i in $(seq 1 1000); do echo $i >> ids.txt; done
+
+# Qiymatlarni fuzz qilish
+ffuf -w ids.txt:FUZZ -u http://admin.academy.htb:PORT/admin/admin.php \
+  -X POST -d 'id=FUZZ' \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -fs xxx</pre></div>
+<div class="tip">💡 Parametr turiga qarab wordlist tanlang: username uchun SecLists'dagi <code>Usernames/</code>, parol uchun <code>Passwords/</code>, raqamli ID uchun ketma-ket son ro'yxati (yuqoridagi kabi) yoki UUID formatlar.</div>
+</div>
+</details>
+
+<details class="card" id="s14">
+<summary><span class="num">14.</span> Qo'shimcha foydali flaglar</summary>
+<div class="cardbody">
+<table>
+<tr><th>Flag</th><th>Vazifasi</th></tr>
+<tr><td><code>-H "Name: Value"</code></td><td>Maxsus header qo'shish (bir nechta <code>-H</code> qo'llab-quvvatlanadi)</td></tr>
+<tr><td><code>-X</code></td><td>HTTP metodi (standart: GET)</td></tr>
+<tr><td><code>-b "NAME=VAL; N2=V2"</code></td><td>Cookie yuborish</td></tr>
+<tr><td><code>-d</code></td><td>POST ma'lumoti</td></tr>
+<tr><td><code>-t</code></td><td>Thread (parallel so'rov) soni — standart 40</td></tr>
+<tr><td><code>-rate</code></td><td>Soniyadagi maksimal so'rov soni (rate-limit, WAF'dan saqlanish uchun)</td></tr>
+<tr><td><code>-timeout</code></td><td>So'rov timeout (soniya, standart 10)</td></tr>
+<tr><td><code>-o</code> / <code>-of</code></td><td>Natijani faylga saqlash / format (json, csv, html, md, all)</td></tr>
+<tr><td><code>-c</code></td><td>Rangli chiqish (terminalga qulay)</td></tr>
+<tr><td><code>-v</code></td><td>Batafsil (verbose) chiqish — to'liq URL</td></tr>
+<tr><td><code>-ic</code></td><td>Wordlistdagi izoh (comment) qatorlarini e'tiborsiz qoldirish</td></tr>
+<tr><td><code>-ac</code></td><td>Avtomatik kalibrlash (noto'g'ri javoblarni avtomatik filtrlash)</td></tr>
+<tr><td><code>-recursion</code> / <code>-recursion-depth</code></td><td>Rekursiv skan va uning chuqurligi</td></tr>
+<tr><td><code>-e .php,.txt,.bak</code></td><td>Bir nechta kengaytmani birga sinash</td></tr>
+<tr><td><code>-x http://127.0.0.1:8080</code></td><td>Barcha so'rovlarni Burp/ZAP proksi orqali o'tkazish</td></tr>
+<tr><td><code>-r</code></td><td>Redirectlarga ergashish</td></tr>
+<tr><td><code>-mode clusterbomb</code></td><td>Bir nechta FUZZ keyword bilan barcha kombinatsiyalarni sinash (standart: sniper)</td></tr>
+</table>
+<div class="codebox"><button class="cp">Copy</button><pre># Natijani JSON formatida saqlash + Burp orqali o'tkazish
+ffuf -w wordlist.txt:FUZZ -u http://target/FUZZ \
+  -x http://127.0.0.1:8080 -o results.json -of json
+
+# Ikkita wordlist bilan clusterbomb (papka + kengaytma)
+ffuf -w dirs.txt:DIR -w exts.txt:EXT -u http://target/DIR.EXT -mode clusterbomb</pre></div>
+</div>
+</details>
+
+<details class="card" id="s15">
+<summary><span class="num">15.</span> Amaliy pentest retseptlari</summary>
+<div class="cardbody">
+<p><b>1. To'liq web-fuzzing workflow (yangi nishon):</b></p>
+<div class="codebox"><button class="cp">Copy</button><pre># 1) Papkalarni topish
+ffuf -w directory-list-2.3-small.txt:FUZZ -u http://target/FUZZ -ic
+
+# 2) Kengaytmani aniqlash
+ffuf -w web-extensions.txt:FUZZ -u http://target/indexFUZZ
+
+# 3) Rekursiv to'liq skan (kengaytma bilan)
+ffuf -w directory-list-2.3-small.txt:FUZZ -u http://target/FUZZ \
+  -recursion -recursion-depth 2 -e .php -v -o scan.json -of json</pre></div>
+<p><b>2. Yashirin VHost'larni topish (kalibrlash bilan):</b></p>
+<div class="codebox"><button class="cp">Copy</button><pre># Avval "noto'g'ri" so'rov yuborib standart o'lchamni bilib oling
+curl -s -H "Host: yoqnomashqilib123.target.htb" http://IP/ | wc -c
+
+# Topilgan o'lchamni filtrlab VHost fuzzing
+ffuf -w subdomains-top1million-20000.txt:FUZZ -u http://IP/ \
+  -H "Host: FUZZ.target.htb" -fs 900 -ac</pre></div>
+<p><b>3. API/parametr nuqtalarini fuzz qilish (bug bounty uchun ustuvor):</b></p>
+<div class="codebox"><button class="cp">Copy</button><pre>ffuf -w burp-parameter-names.txt:FUZZ -u "http://target/api/endpoint?FUZZ=1" \
+  -mc all -fc 404 -ac</pre></div>
+<div class="warn">⚠️ Fuzzing katta trafik yaratadi — har doim scope va ruxsat doirasida qoling, rate-limit (<code>-rate</code>) belgilab, nishon serverni haddan tashqari yuklamang.</div>
+</div>
+</details>
+
+<details class="card" id="s16">
+<summary><span class="num">16.</span> Manbalar</summary>
+<div class="cardbody">
+<ul>
+<li><a href="https://github.com/ffuf/ffuf" target="_blank">ffuf — rasmiy GitHub repozitoriyasi</a></li>
+<li><a href="https://github.com/ffuf/ffuf/wiki" target="_blank">ffuf Wiki — rasmiy qo'llanma</a></li>
+<li><a href="https://github.com/danielmiessler/SecLists" target="_blank">SecLists — wordlist to'plami</a></li>
+<li><a href="https://portswigger.net/web-security" target="_blank">PortSwigger Web Security Academy</a></li>
+<li><a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank">OWASP Web Security Testing Guide (WSTG)</a></li>
+</ul>
+</div>
+</details>
+
+</main>
+
+<footer>HTB Bug Bounty Hunter Path 2025.5 — Attacking Web Applications with Ffuf To'liq Cheat Sheet | Faqat ta'lim va avtorizatsiya qilingan test maqsadlarida foydalaning</footer>
+
+<div class="toast" id="toast">Nusxalandi!</div>
+
+<script>
+function openAll(){document.querySelectorAll('details.card').forEach(d=>d.open=true);}
+function closeAll(){document.querySelectorAll('details.card').forEach(d=>d.open=false);}
+
+document.querySelectorAll('.codebox').forEach(box=>{
+  const btn = box.querySelector('.cp');
+  const pre = box.querySelector('pre');
+  btn.addEventListener('click', ()=>{
+    navigator.clipboard.writeText(pre.textContent).then(()=>{
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 1200);
+    });
+  });
+});
+
+document.getElementById('search').addEventListener('input', e=>{
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('details.card').forEach(card=>{
+    const text = card.textContent.toLowerCase();
+    if(q === '' || text.includes(q)){
+      card.classList.remove('hidden');
+      if(q !== '') card.open = true;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+});
+</script>
+</body>
+</html>

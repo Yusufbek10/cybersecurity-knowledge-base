@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript Deobfuscation | Interaktiv dars</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="progress"></div>
+<button class="btn" id="burger">☰ Mavzular</button>
+<aside id="sidebar">
+  <div class="logo"><b>🧩 JS DEOBF</b><small>CWES 6-modul • 4-hafta • To'liq tushuntirilgan • O'zbekcha</small></div>
+  <nav id="nav"></nav>
+  <div class="foot">
+    <button class="btn" id="fbtn">⛶ Fokus (F)</button>
+    <button class="btn" id="pbtn">🖨 PDF</button>
+    <span><kbd>←</kbd> <kbd>→</kbd> mavzular</span>
+  </div>
+</aside>
+<main>
+<!-- 0 -->
+<section class="slide" data-t="Kirish" data-ic="🚀" id="s0">
+<div class="hero">
+<div class="floaty" style="font-size:64px">🧩</div>
+<div class="glitch" data-t="JS DEOBFUSCATION">JS DEOBFUSCATION</div>
+<p class="lead" style="margin:10px auto">Ffuf bilan .js fayllarni <b>topishni</b> o'rgandik - endi ularning ICHIDAGI, ataylab chalkashtirib qo'yilgan kodni <b>o'qishni</b> o'rganamiz</p>
+<p><span class="pill">Minification</span><span class="pill">Obfuscation</span><span class="pill">Base64</span><span class="pill">Hex/Unicode escape</span><span class="pill">Char code array</span><span class="pill">DevTools</span></p>
+</div>
+<h2>Nega frontend kodi <em>chalkashtiriladi</em>?</h2>
+<p class="lead">Server kodi (backend) hech qachon foydalanuvchiga ko'rinmaydi - u serverda ishlaydi, natija qaytadi. Lekin JavaScript - <b>mijoz tomonida</b> (brauzerda) bajariladi, demak uning TO'LIQ manba kodi har doim foydalanuvchi qo'lida bo'ladi. Kompaniyalar buni ikki sababdan 'yashirmoqchi' bo'ladi: (1) <b>minifikatsiya</b> - fayl hajmini kichraytirib, sayt tezroq yuklanishi uchun (bu xavfsizlik uchun emas, tezlik uchun); (2) <b>obfuskatsiya</b> - kodni atayin o'qib bo'lmas holga keltirish, raqobatchilar yoki hujumchilar algoritmni/maxfiy mantiqni osongina ko'chirib olmasligi uchun.</p>
+<p class="lead">Muhim tushunish kerak bo'lgan haqiqat: <b>obfuskatsiya - shifrlash emas</b>. Kod baribir brauzerda BAJARILISHI kerak, demak u qandaydir tarzda 'o'qiladigan' (hech bo'lmasa brauzer uchun) holatda qolishi shart. Bu degani - har qanday obfuskatsiya, vaqt va sabr-toqat bilan, oxir-oqibat <b>teskari muhandislik</b> (reverse engineering) qilinishi mumkin.</p>
+<div class="grid g4"><div class="card g reveal"><span class="ic">📦</span><h4>Minifikatsiya</h4><p>Probel/izohlarni olib tashlash - tezlik uchun, yashirish uchun emas</p></div><div class="card c reveal"><span class="ic">🔀</span><h4>String array + decoder</h4><p>Matnlarni massivga joylab, indeks orqali chaqirish</p></div><div class="card o reveal"><span class="ic">🔢</span><h4>Hex/Unicode/Base64</h4><p>Matnni boshqa kodlashda yashirish - dekodlash kerak</p></div><div class="card p reveal"><span class="ic">🧮</span><h4>Char code array</h4><p>Har bir harfni ASCII raqam sifatida saqlash</p></div></div>
+<div class="note say"><p><b>O'qituvchi uchun:</b> Darsni shu savol bilan boshlang: Agar kod sizning brauzeringizda bajarilishi KERAK bo'lsa, uni qanday qilib butunlay yashirish mumkin? Javob - umuman mumkin emas. Bu darsning bosh g'oyasi: JS obfuskatsiya - faqat QIYINLASHTIRISH, to'liq yashirish emas. Sabr va to'g'ri vosita bilan har doim ochiladi.</p></div>
+</section>
+
+<!-- 1 -->
+<section class="slide" data-t="Metodologiya: minifikatsiya vs obfuskatsiya" data-ic="🧭" id="s1">
+<span class="tag">1-mavzu</span>
+<h1><em>Minifikatsiya</em> va <em>obfuskatsiya</em> - ikki xil narsa</h1>
+<p class="lead">Ko'p boshlovchi bu ikkisini chalkashtiradi, lekin ular butunlay boshqa maqsadga xizmat qiladi va boshqa darajadagi qiyinchilik yaratadi.</p>
+<div class="tw"><table><thead><tr><th>Tur</th><th>Maqsad va usul</th></tr></thead><tbody><tr><td><b>Minifikatsiya</b></td><td>Probel, qator ko'chirish, izohlarni olib tashlash, o'zgaruvchi nomlarini qisqartirish (masalan <code>userName</code> -> <code>a</code>). Maqsad - fayl hajmi va yuklanish tezligi. Mantiq o'zgarmaydi, faqat o'qish qiyinlashadi.</td></tr><tr><td><b>Obfuskatsiya</b></td><td>Kodni ATAYLAB tushunarsiz qilish: matnlarni kodlash, soxta (dead) kod qo'shish, control-flow'ni chalkashtirish. Maqsad - teskari muhandislikni sekinlashtirish, mantiqni emas, kodning O'ZINI yashirish.</td></tr></tbody></table></div>
+<p class="lead">Amaliy jihatdan farq shunda: minifikatsiyalangan kodni pretty print (formatlash) qilish YETARLI - mantiq darhol tushunarli bo'ladi. Obfuskatsiyalangan kodda formatlashdan tashqari, <b>qiymatlarni dekodlash</b> (base64, hex, char-code) kerak bo'ladi - bu darsning asosiy mavzusi.</p>
+<div class="stepper" data-nodes="1|Pretty print;2|Qiziq qism qidirish;3|Kodlash turini aniqlash;4|Dekodlash;5|Natijani qo&#x27;llash" data-steps="0|Brauzer DevTools yoki beautifier bilan kodni formatlab, o&#x27;qish mumkin holatga keltiramiz.
+1|Uzun, tasodifiy ko&#x27;ringan satr (string literal) - odatda kodlangan ma&#x27;lumot joylashgan joy.
+2|Satr qaysi formatda ekanini aniqlaymiz: Base64 (= bilan tugaydi, A-Za-z0-9+/ belgilar), Hex (backslash-x), Unicode (backslash-u), yoki raqamlar massivi.
+3|Mos vosita (CyberChef, Python, yoki brauzer konsoli) bilan haqiqiy matnni tiklaymiz.
+4|Tiklangan matn - ko&#x27;pincha yashirin API manzili, kalit so&#x27;z, yoki to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri flag/parol bo&#x27;lib chiqadi."></div>
+<div class="note tip"><p>Qoida: <b>har doim avval formatlang (pretty print), keyin o'qing</b>. Minifikatsiyalangan/obfuskatsiyalangan kodni formatsiz o'qishga urinish - vaqtni behuda sarflash, chunki miya bitta uzun qatordagi mantiqni kuzata olmaydi.</p></div>
+<div class="note say"><p><b>O'qituvchi uchun:</b> Talabalarga ta'kidlang: bu dars dasturlash darsi emas - siz JS'ni chuqur bilishingiz shart emas, faqat naqshlarni (pattern) tanib olish kerak: bu base64ga o'xshaydi, bu hex escape'ga o'xshaydi. Naqshni tanigandan keyin, dekodlash - bir qatorli buyruq.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-t="DevTools: Pretty Print va Sources" data-ic="🔧" id="s2">
+<span class="tag">2-mavzu</span>
+<h1>Brauzer <em>DevTools</em> - birinchi va eng kuchli vosita</h1>
+<p class="lead">Har qanday zamonaviy brauzer (Chrome, Firefox) ichida minifikatsiyalangan JS'ni avtomatik formatlab beruvchi tugma bor - bu hech qanday tashqi vosita talab qilmaydi va darhol natija beradi.</p>
+<div class="tw"><table><thead><tr><th>Vosita</th><th>Vazifasi</th></tr></thead><tbody><tr><td><b>F12 → Sources tab</b></td><td>Saytdagi barcha yuklangan JS fayllarni ko'rish</td></tr><tr><td><b>Pretty print tugmasi</b></td><td>Minifikatsiyalangan kodni avtomatik formatlab, o'qish mumkin holatga keltiradi</td></tr><tr><td><b>Ctrl+Shift+F (Search across files)</b></td><td>Barcha JS fayllar ichida biror so'z/satrni qidirish - masalan api, token, password</td></tr><tr><td><b>Breakpoint / Debugger</b></td><td>Kod bajarilish jarayonida to'xtatib, o'zgaruvchilar qiymatini jonli ko'rish - eng kuchli, lekin ko'proq vaqt talab qiluvchi usul</td></tr></tbody></table></div>
+<div class="term" data-cmd="curl -s http://10.15.1.116/static/core.min.js | head -c 100"><pre class="out">var _0x4f2a=[0x68,0x74,0x74,0x62,0x3a...];function _0x1a2b(){return String.fromCharCode(...</pre></div>
+<p class="lead">Terminal orqali ko'rganimizda kod bitta uzun qator, o'qib bo'lmaydi. Lekin xuddi shu faylni brauzerda ochib, Pretty Print tugmasini bossak - kod avtomatik qatorlarga, indentatsiya bilan ajraladi, va hech bo'lmasa <b>tuzilishi</b> (qaysi funksiya qayerda) darhol ko'rinadi.</p>
+<div class="note info"><p>DevTools'dagi <b>Network</b> tab ham muhim: sahifa yuklanganda qaysi qo'shimcha so'rovlar (API chaqiruvlar) yuborilganini ko'rsatadi - ko'pincha JS kodida yashiringan API manzilga haqiqatan so'rov ketganini shu yerda tasdiqlash mumkin.</p></div>
+<div class="flip"><b>❓ Nega Pretty Print mantiqni o'zgartirmaydi, faqat ko'rinishini?</b><div class="a">✅ Chunki u shunchaki probel, qator ko'chirish va indentatsiya qo'shadi - bu JavaScript'ning sintaksisiga HECH qanday ta'sir qilmaydi (JS probellarga sezgir emas, qavslar va nuqta-vergul bilan ajratiladi). Natijada xuddi shu kod, lekin odam o'qiy oladigan formatda bo'ladi.</div></div>
+<div class="live"><b>🎯 Darsda ko'rsatish — Pretty print amaliyoti:</b> Darsda brauzerni ochib, /static/core.min.js faylini Sources tab'da Pretty Print qilib, qanday o'zgarishni (bitta qatordan ko'p qatorga) jonli ko'rsating.</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-t="Base64 kodlash - eng keng tarqalgan usul" data-ic="🔐" id="s3">
+<span class="tag">3-mavzu</span>
+<h1><em>Base64</em> — yashirish uchun eng mashhur, lekin eng zaif usul</h1>
+<p class="lead">Base64 - ikkilik (binary) ma'lumotni matn ko'rinishiga aylantiruvchi kodlash sxemasi, <b>shifrlash emas</b>. Uning maqsadi - ma'lumotni matn formatida (masalan URL, JSON) xavfsiz tashish, YASHIRISH emas. Lekin ko'p dasturchi (noto'g'ri) Base64'ni shifrlash deb o'ylab, maxfiy ma'lumotni shu usul bilan yashiradi - bu xavfsizlik nuqtai nazaridan deyarli hech narsa bermaydi, chunki dekodlash bitta buyruq.</p>
+<div class="term" data-cmd="curl -s http://10.15.1.116/static/app.js | grep -oE &#x27;[A-Za-z0-9+/=]{20,}&#x27;"><pre class="out">SFRCe2ZsMDFfanNfYmFzZTY0X2RlY29kZWR9</pre></div>
+<div class="term" data-cmd="echo SFRCe2ZsMDFfanNfYmFzZTY0X2RlY29kZWR9 | base64 -d"><pre class="out">HTB{fl11_js_base64_decoded}</pre></div>
+<div class="tw"><table><thead><tr><th>Belgi/Vosita</th><th>Izoh</th></tr></thead><tbody><tr><td>Belgi: <code>A-Za-z0-9+/</code>, oxirida <code>=</code> bo'lishi mumkin</td><td>Base64'ning o'ziga xos imzosi - uzunligi odatda 4ga karrali</td></tr><tr><td><code>base64 -d</code> (terminal)</td><td>Eng tezkor dekodlash usuli</td></tr><tr><td>CyberChef 'From Base64' recipe</td><td>Vizual, ko'p bosqichli dekodlash kerak bo'lsa (masalan Base64 + keyin Hex) juda qulay</td></tr><tr><td>Brauzer konsoli: <code>atob('...')</code></td><td>JavaScript'ning o'z ichki Base64 dekodlash funksiyasi</td></tr></tbody></table></div>
+<p class="lead">Ko'pincha Base64 <b>ko'p qavatli</b> (nested) holda ham uchraydi - masalan avval Base64, dekodlangandan keyin natija yana Hex yoki boshqa Base64 bo'lib chiqishi mumkin. Bunday holatlarda CyberChef'ning Magic recipe'si (avtomatik aniqlaydigan) juda foydali.</p>
+<div class="note warn"><p>Base64'ni shifrlash deb o'ylab, parol yoki API kalitni shu usul bilan saqlagan kodlarga real loyihalarda tez-tez duch kelinadi. Agar siz buni topsangiz - bu doim <b>jiddiy xavfsizlik kamchiligi</b> hisoblanadi, chunki Base64 hech qanday maxfiy kalit talab qilmaydi, uni har kim dekodlay oladi.</p></div>
+<div class="flip"><b>❓ Nega Base64 xavfsizlik vositasi sifatida ishlatilmasligi kerak?</b><div class="a">✅ Chunki Base64 - kodlash (encoding), shifrlash (encryption) emas. Uni dekodlash uchun hech qanday maxfiy kalit kerak emas - har qanday odam, har qanday vositada (hatto qog'ozda qo'lda) uni ochib o'qiy oladi. U faqat ma'lumot FORMATINI o'zgartiradi, uni himoya qilmaydi.</div></div>
+<div class="live"><b>🎯 Darsda ko'rsatish — Base64 dekodlash amaliyoti:</b> FL-11 (JS Deobfuscation: Base64) - /static/app.js faylidagi Base64 satrni toping va terminalda bitta buyruq bilan dekodlang.</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-t="Hex va Unicode escape kodlash" data-ic="🔣" id="s4">
+<span class="tag">4-mavzu</span>
+<h1><em>Hex</em> va <em>Unicode</em> escape — belgi-belgi yashirish</h1>
+<p class="lead">Base64'dan farqli, hex (backslash-x-NN) va unicode (backslash-u-NNNN) escape kodlash - matnning har bir belgisini alohida, 16-lik (hex) raqam sifatida ifodalaydi. Bu JavaScript'ning o'zida <b>to'g'ridan-to'g'ri qo'llab-quvvatlanadigan</b> sintaksis - ya'ni backslash-x-41 va A - JS uchun bir xil narsa, ikkalasi ham bajarilganda A belgisini beradi.</p>
+<div class="term" data-cmd="curl -s http://10.15.1.116/static/widgets.js | grep -oE &#x27;x[0-9a-f]{2}([0-9a-f]{2})*&#x27;"><pre class="out">2f6170692f746f6b656e2d6333386628</pre></div>
+<div class="term" data-cmd="python -c &quot;import binascii;print(binascii.unhexlify(&#x27;2f6170692f746f6b656e2d633338662828&#x27;[:28]))&quot;"><pre class="out">b&#x27;/api/token-c38f&#x27;</pre></div>
+<p class="lead">Diqqat qiling: natija - yashirin <b>API manzili</b> (<code>/api/token-c38f</code>), link emas, flag ham emas - lekin bu manzilga so'rov yuborish orqali flagni olish mumkin. Bu obfuskatsiyaning odatiy ishlatilish holati: kodning o'zi emas, balki <b>kodga olib boruvchi yo'l</b> (endpoint) yashiriladi.</p>
+<div class="tw"><table><thead><tr><th>Format</th><th>Dekodlash</th></tr></thead><tbody><tr><td><code>\xNN</code></td><td>Hex escape - har bir belgi ikkita 16-lik raqam bilan (00-FF)</td></tr><tr><td><code>\uNNNN</code></td><td>Unicode escape - har bir belgi to'rtta 16-lik raqam bilan (kengroq belgi to'plami uchun)</td></tr><tr><td><code>bytes.fromhex(s).decode()</code> (Python)</td><td>Hex satrni to'g'ridan-to'g'ri matnga aylantirish</td></tr><tr><td>Brauzer konsolida '\x41\x42' deb yozish</td><td>JS o'zi avtomatik dekodlab ko'rsatadi - eng tezkor tekshirish usuli</td></tr></tbody></table></div>
+<div class="note tip"><p>Agar vositangizda tayyor dekoder bo'lmasa, eng tez usul - topilgan kodlangan satrni to'g'ridan-to'g'ri brauzer konsoliga (DevTools → Console) qo'shtirnoq bilan yozib, Enter bosish: JavaScript o'zi escape ketma-ketligini avtomatik, haqiqiy belgilarga aylantirib ko'rsatadi.</p></div>
+<div class="flip"><b>❓ Nega hex/unicode escape - shifrlash emas, balki faqat yozish usuli?</b><div class="a">✅ Chunki \x41 va A - JavaScript dvigateli (engine) uchun bir xil qiymat, faqat yozilish shakli farqli. Hech qanday maxfiy kalit yoki algoritm ishtirok etmaydi - bu shunchaki belgini ifodalashning muqobil, kamroq o'qiladigan shakli.</div></div>
+<div class="live"><b>🎯 Darsda ko'rsatish — Hex escape → yashirin endpoint:</b> FL-12 (JS Deobfuscation: Hex Escape) - /static/widgets.js'dan hex-kodlangan API manzilini toping va o'sha manzilga so'rov yuborib flagni oling.</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-t="Char code array va string-array obfuskatsiya" data-ic="🔢" id="s5">
+<span class="tag">5-mavzu</span>
+<h1><em>Char code array</em> va <em>string-array</em> — chuqurroq obfuskatsiya</h1>
+<p class="lead">Haqiqiy obfuskatorlar (masalan javascript-obfuscator.io) ko'pincha matnni to'g'ridan-to'g'ri hex/base64 bilan emas, balki <code>String.fromCharCode()</code> funksiyasi orqali, har bir harfni ASCII/Unicode <b>raqam</b> sifatida saqlab, kodlaydi. Bu usul formatini tanish biroz qiyinroq, lekin mantiqi bir xil: raqamlar massivi -> har biri bitta belgi.</p>
+<div class="term" data-cmd="curl -s http://10.15.1.116/static/core.min.js | grep -oE &#x27;fromCharCode.[0-9, ]+.&#x27;"><pre class="out">String.fromCharCode(72,84,66,123,102,108,49,51,125)</pre></div>
+<div class="term" data-cmd="python -c &quot;print(bytes([72,84,66,123,102,108,49,51,125]).decode())&quot;"><pre class="out">HTB{fl13_js_charcode_array}</pre></div>
+<p class="lead">Kattaroq, professional obfuskatorlar yanada murakkab usul qo'llaydi: BARCHA satr-literallar (string literal) bitta katta massivga (string array) joylanadi, va kod ichida ular faqat <b>indeks raqami</b> orqali chaqiriladi (ba'zan massiv tartibini aralashtirib (shuffle) yana bir decoder funksiya orqali to'g'rilaydi). Bu usul kodni o'qishni sezilarli darajada qiyinlashtiradi, lekin printsip bir xil qoladi: <b>oxir-oqibat, bajarilish vaqtida, haqiqiy matn tiklanishi SHART</b> - aks holda dastur ishlamaydi.</p>
+<div class="tw"><table><thead><tr><th>Usul</th><th>Yondashuv</th></tr></thead><tbody><tr><td><code>String.fromCharCode(N1,N2,...)</code></td><td>Har bir raqam - bitta belgining kod nuqtasi (code point)</td></tr><tr><td><code>bytes([...]).decode()</code> (Python)</td><td>Raqamlar ro'yxatini to'g'ridan-to'g'ri matnga aylantirish</td></tr><tr><td>String-array + decoder funksiya</td><td>Brauzer konsolida shunchaki decoder funksiyani chaqirib, natijani ko'rish (kodni o'zgartirmasdan, faqat UNING o'zidan foydalanib)</td></tr><tr><td>CyberChef 'JavaScript character codes to string'</td><td>Vizual, ko'p raqamli massivlar uchun tezkor vosita</td></tr></tbody></table></div>
+<div class="note info"><p>Eng aqlli yondashuv ko'pincha - kodni <b>o'zgartirmaslik</b>, aksincha uning ICHIDAGI decoder funksiyasini shunchaki chaqirish: agar obfuskatsiyalangan kodda <code>_0x1a2b()</code> kabi decoder funksiya bo'lsa, siz uni browser konsolida to'g'ridan-to'g'ri <code>_0x1a2b(5)</code> deb chaqirib, natijani ko'rishingiz mumkin - bu qo'lda dekodlashdan ko'ra ancha ishonchli, chunki xatoga yo'l qoldirmaydi.</p></div>
+<div class="flip"><b>❓ Nega kodning o'z decoder funksiyasini chaqirish ko'pincha qo'lda dekodlashdan yaxshiroq?</b><div class="a">✅ Chunki murakkab obfuskatorlar ko'pincha bir nechta qatlamli (masalan avval array shuffle, keyin XOR, keyin charcode) kodlash qo'llaydi - buni qo'lda qadam-baqadam takrorlash xato qilish ehtimolini oshiradi. Kodning o'zidagi funksiyani ishlatish esa, aynan DASTUR nima qilishini, xatosiz takrorlaydi.</div></div>
+<div class="live"><b>🎯 Darsda ko'rsatish — Char code massividan flag&#x27;gacha:</b> FL-13 (Char Code Array) - /static/core.min.js'dagi String.fromCharCode() massivini topib, Python yoki brauzer konsoli bilan dekodlang.</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-t="CPTS/CWES lablariga yondashuv" data-ic="🎯" id="s6">
+<span class="tag">6-mavzu</span>
+<h1>Bugungi mavzu <em>FUZZ LADDER</em>da qanday ishlaydi?</h1>
+<p class="lead">Ko'rib chiqqan uchta kodlash turi (Base64, Hex escape, Char code array) - FUZZ LADDER labining JavaScript Deobfuscation bo'limini (<b>FL-11 — FL-13</b>) tashkil qiladi, va keyingi darsda (Login Brute Forcing) FL-16'dagi FINAL combo challenge'da yana qaytadan ishlatiladi.</p>
+<div class="stepper" data-nodes="1|Faylni topish;2|Pretty print;3|Naqshni tanish;4|Dekodlash;5|Natijani qo&#x27;llash" data-steps="0|O&#x27;tgan darsda o&#x27;rgangan ffuf/directory fuzzing orqali .js fayllarni topamiz.
+1|Brauzer DevTools yoki beautifier bilan kodni o&#x27;qiladigan holatga keltiramiz.
+2|Base64 (= bilan, A-Za-z0-9+/ belgilar), Hex (backslash-x), yoki charcode (raqamlar massivi) - qaysi turdagi kodlash ekanini aniqlaymiz.
+3|Mos vosita (base64 -d, Python bytes.fromhex, CyberChef) bilan haqiqiy matnni tiklaymiz.
+4|Tiklangan matn - ko&#x27;pincha yashirin endpoint, login ma&#x27;lumoti, yoki to&#x27;g&#x27;ridan-to&#x27;g&#x27;ri flag bo&#x27;lib chiqadi - FL-16&#x27;da buni login forma bilan birlashtiramiz."></div>
+<p class="lead">Muhim xulosa: JS deobfuscation - sehr emas, balki <b>uchta oddiy naqshni tanib olish va mos dekoder qo'llash</b> ko'nikmasi. Real dunyoda buni CyberChef'ning Magic recipe'si ko'pincha avtomatik bajaradi, lekin qo'lda qanday ishlashini bilish - vosita ishlamagan vaziyatlar uchun zarur.</p>
+<div class="note info"><p>Keyingi darsda (Login Brute Forcing) biz FL-16 FINAL combo challenge'da aynan shu darsda o'rgangan Base64 dekodlashni, VHost fuzzing (o'tgan dars) va Hydra brute-force (keyingi dars) bilan birlashtiramiz - bu darslar orasidagi bog'liqlikni ko'rsatadigan yakuniy mashq.</p></div>
+<div class="note say"><p><b>O'qituvchi uchun:</b> Darsni yakunlashda ta'kidlang: bugun ko'rilgan uch usul - amalda yuzlab turli obfuskatsiya vositasining asosini tashkil qiladi. Agar talaba bu uchtasini chuqur tushunsa, u istalgan yangi, darsda ko'rmagan obfuskatsiya turiga duch kelganda ham, bu nimadir kodlangan, demak dekodlash mumkin deb fikrlay oladi - bu professional mindset.</p></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-t="Amaliyot / Lablar" data-ic="🧪" id="s7">
+<span class="tag">7-mavzu</span>
+<h1>Amaliyot: <em>PortSwigger va lablar</em></h1><p class="lead">Darsda ko'rsatish uchun mos lablar. PortSwigger Web Security Academy bepul — faqat ro'yxatdan o'tish kerak, lab brauzerda ochiladi, VPN shart emas.</p><div class="note info"><p>Bu darsning asosiy amaliyoti - FUZZ LADDER labining FL-11 dan FL-13 gacha bo'lgan bosqichlari (JavaScript Deobfuscation kategoriyasi).</p></div><div class="live"><b>🧩 Mustaqil mashq maydoni:</b> Haqiqiy labga o'tishdan oldin <a href="playground.html" target="_blank">playground.html</a> sahifasida cheksiz random mashqlar (Base64, Hex Escape, Char Code Array, 2 qavatli nested) bilan naqshni tanishni mustahkamlang — "Yangi mashq" tugmasi bilan xohlagancha qayta urinish mumkin.</div><h2>🧪 PortSwigger <em>lablari</em></h2><div class="lab ps reveal"><h4><span class="lv ap">Apprentice</span><span class="pill">PortSwigger</span> <a href="https://portswigger.net/web-security/dom-based" target="_blank">DOM-based vulnerabilities / client-side obfuscation mashqlari</a></h4>
+<div class="why">🎯 Client-side JavaScript tahlili ko'nikmasini mustahkamlovchi rasmiy mashqlar.</div><ol><li>Sahifadagi JS kodini DevTools orqali o'qing</li><li>Qaysi funksiya foydalanuvchi inputini qayerga uzatishini kuzating</li></ol></div><h2>🖥️ Boshqa <em>lablar</em></h2><div class="lab own reveal"><h4><span class="pill">O'zimizning lab</span> FUZZ LADDER (FL-11 — FL-13)</h4>
+<div class="why">🎯 Base64, hex escape va char-code array - uchta asosiy JS kodlash naqshi bitta serverda ketma-ket mashq qilinadi.</div><ol><li>FL-11: Base64 kodlangan satrni dekodlash</li><li>FL-12: Hex escape orqali yashirin endpoint topish</li><li>FL-13: String.fromCharCode() massivini dekodlash</li></ol></div><div class="lab own reveal"><h4><span class="pill">O'zimizning lab</span> <a href="https://gchq.github.io/CyberChef/" target="_blank">CyberChef mashqlari</a></h4>
+<div class="why">🎯 Magic recipe va qo'lda recipe qurish orqali turli kodlash turlarini tez tanib olish va dekodlashni mashq qilish.</div><ol><li>Noma'lum kodlangan satrni Magic recipe'ga tashlang</li><li>Natija chiqmasa, qo'lda Base64/Hex/URL-decode recipe'larni sinab ko'ring</li></ol></div><h2>🏠 Uyga <em>vazifa</em></h2><ul class="l"><li>FUZZ LADDER'ning FL-11 dan FL-13 gacha bo'lgan 3 ta bosqichini mustaqil yechish</li><li>CyberChef'da o'zingiz bitta matnni Base64 → Hex → Base64 qilib uch marta kodlab, keyin uni qaytadan asl holiga Magic recipe bilan (yoki qo'lda) tiklashga harakat qilish</li><li>Istalgan ommaviy saytning (masalan o'zingiz tez-tez ishlatadigan xizmat) bitta .js faylini DevTools'da Pretty Print qilib, qanday o'zgarishni ko'rganingizni 3-4 jumla bilan yozib chiqish</li></ul>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-t="Cheat Sheet" data-ic="📋" id="s8">
+<span class="tag">8-mavzu</span>
+<h1>Hamma buyruqlar — <em>Cheat Sheet</em></h1>
+<p class="lead">Dars davomidagi barcha buyruq va atamalar bir joyda. Qidiring, bosing — nusxalanadi.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><input type="text" id="cf" placeholder="🔎 Qidirish..." style="flex:1;min-width:240px"><button class="btn pri" id="cfall">📋 Hammasini nusxalash</button><span id="cfn" style="color:var(--mut);align-self:center"></span></div>
+<div id="cheat"></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-t="Viktorina" data-ic="🎮" id="s9">
+<span class="tag">9-mavzu</span>
+<h1>Bilimni <em>sinash</em></h1>
+<p class="lead">Talabalar bilan birgalikda yechish uchun 10 ta savol. Javobni bosing.</p>
+<div id="score">Natija: 0 / 0</div><div id="quiz"></div>
+<button class="btn pri" id="qreset">🔄 Qayta boshlash</button>
+<div class="note say"><p><b>Tabriklayman!</b> Siz 4-haftaning uchinchi darsi <b>JavaScript Deobfuscation</b>ni tugatdingiz - Base64, Hex escape va Char code array orqali yashiringan ma'lumotni tiklashni o'rgandingiz. Amaliyot: <b>FUZZ LADDER (FL-11—13)</b>. Keyingi dars: <b>Login Brute Forcing</b> - hafta yakuni, Hydra bilan login formalarni sinashni va barcha 4-hafta mavzularini FINAL combo'da birlashtirishni o'rganasiz.</p></div>
+</section>
+</main>
+<div id="pager">
+  <button class="btn" id="prev">← Oldingi</button><span id="pg">1/1</span><button class="btn pri" id="next">Keyingi →</button>
+</div>
+<script>window.CH=[["DevTools", [["F12 -> Sources tab", "JS fayllarni ko'rish"], ["Pretty print tugmasi", "Minifikatsiyalangan kodni formatlash"], ["Ctrl+Shift+F", "Barcha JS fayllarda qidiruv"], ["Console: atob('...')", "Base64'ni brauzerning o'zida dekodlash"]]], ["Base64", [["base64 -d <<< '<satr>'", "Terminal orqali dekodlash"], ["python -c \"import base64;print(base64.b64decode('...'))\"", "Python orqali dekodlash"], ["CyberChef 'From Base64'", "Vizual, ko'p qavatli dekodlash uchun"]]], ["Hex / Unicode / Char code", [["bytes.fromhex('...').decode()", "Hex satrni matnga aylantirish"], ["'\\x41\\x42' konsolda yozish", "JS avtomatik dekodlaydi"], ["bytes([72,84,66]).decode()", "Char code massivini matnga aylantirish"], ["String.fromCharCode(72,84,66)", "JS'ning o'z dekodlash funksiyasi"]]]];window.QZ=[["Minifikatsiya va obfuskatsiya orasidagi asosiy farq nima?", ["Ular bir xil narsa", "Minifikatsiya - tezlik uchun, obfuskatsiya - ataylab tushunarsiz qilish uchun", "Obfuskatsiya - faqat serverda ishlaydi", "Minifikatsiya kodni shifrlaydi"], 1, "Minifikatsiya - fayl hajmini kamaytirish, obfuskatsiya - teskari muhandislikni qiyinlashtirish maqsadida."], ["Base64 nima uchun shifrlash hisoblanmaydi?", ["U juda sekin ishlaydi", "Uni dekodlash uchun hech qanday maxfiy kalit kerak emas", "U faqat raqamlarni kodlaydi", "Base64 umuman ishlatilmaydi"], 1, "Base64 - kodlash usuli, hech qanday kalit talab qilmaydi, har kim dekodlay oladi."], ["Hex escape \\x41 qiymati nimani bildiradi?", ["41-sonli belgi (ASCII jadvalida)", "Fayl hajmi 41 bayt", "41-portni", "Status kod 41"], 0, "\\x41 - 16-lik sanoq sistemasida 41, bu ASCII jadvalida A harfiga mos keladi."], ["String.fromCharCode() funksiyasi nima qiladi?", ["Satrni Base64'ga aylantiradi", "Raqamlar ro'yxatini ularga mos belgilarga aylantiradi", "Faylni siqadi", "HTTP so'rov yuboradi"], 1, "Har bir raqam (code point) - mos belgiga aylantiriladi, natijada to'liq matn hosil bo'ladi."], ["Brauzer DevTools'dagi Pretty Print tugmasi nima qiladi?", ["Kodni shifrlaydi", "Minifikatsiyalangan kodni formatlab, o'qish mumkin holatga keltiradi", "Kodni butunlay o'chiradi", "Faqat rasm fayllarga ta'sir qiladi"], 1, "Pretty Print - probel/indentatsiya qo'shib, mantiqni o'zgartirmasdan ko'rinishini yaxshilaydi."], ["Nega obfuskatsiyalangan JS kod baribir oxir-oqibat ochilishi (deobfuscate qilinishi) mumkin?", ["Chunki u shifrlash emas, kod brauzerda bajarilishi uchun qandaydir tarzda o'qiladigan holatda qolishi shart", "Chunki barcha brauzerlar uni avtomatik ochadi", "Chunki JavaScript qonun bilan taqiqlangan", "Bu mumkin emas, obfuskatsiya abadiy yashiradi"], 0, "Obfuskatsiya faqat qiyinlashtiradi, lekin kod ishlashi uchun oxir-oqibat haqiqiy qiymatlar hosil bo'lishi SHART."], ["String-array obfuskatsiya usulida satrlar qanday saqlanadi?", ["Har biri alohida o'zgaruvchida", "Bitta katta massivda, kod ichida faqat indeks orqali chaqiriladi", "Faqat bitta uzun stringда", "Serverda, kodda umuman yo'q"], 1, "Barcha satr-literallar bitta massivga joylanadi va indeks raqami orqali chaqiriladi, bu kodni o'qishni qiyinlashtiradi."], ["Agar obfuskatsiyalangan kodda decoder funksiya (masalan _0x1a2b()) topilsa, eng ishonchli yondashuv qaysi?", ["Funksiyani butunlay e'tiborsiz qoldirish", "Funksiyani brauzer konsolida to'g'ridan-to'g'ri chaqirib natijani ko'rish", "Faylni o'chirish", "Serverni qayta ishga tushirish"], 1, "Kodning o'z decoder funksiyasini ishlatish - qo'lda qadam-baqadam dekodlashdan ko'ra xatosizroq, chunki dastur mantig'ini aynan takrorlaydi."], ["CyberChef'ning Magic recipe'si nima qiladi?", ["Faylni butunlay o'chiradi", "Noma'lum kodlangan matnni avtomatik aniqlab, dekodlashga harakat qiladi", "Faqat rasm fayllar bilan ishlaydi", "HTTP so'rov yuboradi"], 1, "Magic recipe - kiritilgan matnni turli kodlash usullari bo'yicha avtomatik sinab, eng mos dekodlashni taklif qiladi."], ["Base64 kodlangan satrning odatiy imzosi (belgisi) nima?", ["Faqat raqamlardan iborat bo'ladi", "A-Za-z0-9+/ belgilaridan iborat, ba'zan oxirida = bo'ladi", "Har doim http:// bilan boshlanadi", "Har doim 16 ta belgidan iborat bo'ladi"], 1, "Base64 alifbosi shu belgilardan iborat, uzunlik 4ga karrali bo'lishi uchun oxirida = (padding) qo'shilishi mumkin."]];</script>
+<script src="app.js"></script>
+</body>
+</html>

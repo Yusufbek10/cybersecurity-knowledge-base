@@ -9,6 +9,7 @@ Tools are only useful after understanding the system and legal boundaries. Do no
 - [Windows security tools](windows-tools.md)
 - [Browser extensions](browser-extensions.md)
 - [SQLMap guide and Uzbek references](sqlmap/README.md)
+- [Imported cheat sheets and web bundles](cheat-sheets/README.md)
 
 ## Featured tool: SQLMap
 
