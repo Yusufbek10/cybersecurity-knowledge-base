@@ -38,15 +38,20 @@ cybersecurity-knowledge-base/
 ├── linux/                     # terminal, filesystem, permissions, hardening
 ├── windows/                   # Windows, PowerShell, AD, logging, hardening
 ├── networking/                # OSI/TCP-IP, protocols, Wireshark, firewalls
+├── enumeration/               # OSINT, DNS, network, web/API, AD, cloud mapping
 ├── web-security/              # web basics, OWASP, API/auth security
 │   └── vulnerabilities/       # starter notes for common bug classes
-├── cloud-security/            # cloud/IAM/container security starter
+├── blue-team/                 # logs, detection engineering, IR, hardening
+├── cloud-security/            # AWS/Azure/GCP and container security starters
+├── mobile-security/           # mobile app security starter
+├── iot-security/              # IoT/embedded security starter
+├── compliance/                # GRC, frameworks, audits, risk
 ├── data-privacy/              # privacy, backups, encryption, data handling
 ├── vulnerabilities/           # CVE/CWE/CVSS/GHSA workflow and templates
 ├── bug-bounty/                # scope, recon, methodology, reports, checklists
-├── tools/                     # defensive and lab tool catalogs
+├── tools/                     # SQLMap, cheat sheets, defensive/lab tools
 ├── labs/                      # home lab, Docker, vulnerable apps, platforms
-├── resources/                 # repos, websites, channels, books, courses
+├── resources/                 # platforms, repos, OSINT, intel, channels, books
 ├── careers/                   # roles, certifications, portfolio, interviews
 └── templates/                 # report, CVE, lab-note, and resource templates
 ```

@@ -2,6 +2,8 @@
 
 Reconnaissance maps the attack surface. Start passive, then move to active techniques only when allowed.
 
+For a deeper structured reference, see the [Enumeration track](../enumeration/README.md), including [passive OSINT](../enumeration/passive-osint.md), [DNS enumeration](../enumeration/dns-enumeration.md), [web enumeration](../enumeration/web-enumeration.md), and the [enumeration checklist](../enumeration/checklist.md).
+
 ## Passive recon
 
 - Read the program scope and security policy.

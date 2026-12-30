@@ -4,13 +4,18 @@ A vetted starting list. Quality matters more than quantity.
 
 ## Catalogs
 
+- [Cybersecurity platform directory](cybersecurity-platform-directory.md)
 - [GitHub repositories](github-repos.md)
 - [Websites and databases](websites.md)
+- [OSINT resources](osint-resources.md)
+- [Threat intelligence resources](threat-intelligence.md)
+- [Vulnerability databases](vulnerability-databases.md)
 - [YouTube channels](youtube-channels.md)
 - [Courses and certifications](courses-certifications.md)
 - [Books](books.md)
 - [Blogs, podcasts, and newsletters](blogs-podcasts.md)
-- [Telegram and communities](telegram-channels.md)
+- [Telegram channels](telegram-channels.md)
+- [Communities](communities.md)
 
 ## Curation rules
 
