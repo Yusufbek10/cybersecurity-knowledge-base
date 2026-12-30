@@ -58,6 +58,12 @@ cybersecurity-knowledge-base/
 ├── cloud-labs/                # AWS/Azure/GCP/Docker/K8s/Terraform labs
 ├── ctf-track/                 # beginner CTF roadmap
 ├── quiz/                      # Linux/networking/PowerShell/web quizzes
+├── web-mastery/               # GraphQL/WS/cache/JWT/OAuth/race-condition labs
+├── ad-mastery/                # Active Directory lab mastery
+├── linux-mastery/             # advanced Linux: systemd/kernel/containers/audit
+├── reverse-engineering/       # safe RE intro on own/CTF binaries
+├── password-lab/              # password math/hashing defense (own hashes only)
+├── wireless-security/         # own-network wireless concepts/hardening
 ├── cloud-security/            # AWS/Azure/GCP and container security starters
 ├── mobile-security/           # mobile app security starter
 ├── iot-security/              # IoT/embedded security starter
