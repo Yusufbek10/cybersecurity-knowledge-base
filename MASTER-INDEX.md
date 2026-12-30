@@ -3,13 +3,15 @@
 Auto-generated index of this knowledge base.
 
 
-## (root) (7)
+## (root) (9)
 
 - [Contributing](CONTRIBUTING.md)
 - [English](ENGLISH.md)
 - [Ethics](ETHICS.md)
 - [Glossary](GLOSSARY.md)
 - [Learning Path](LEARNING-PATH.md)
+- [Master Index](MASTER-INDEX.md)
+- [Mega Path](MEGA-PATH.md)
 - [Readme](README.md)
 - [Start Here](START-HERE.md)
 
@@ -183,6 +185,16 @@ Auto-generated index of this knowledge base.
 - [06 Crypto Mistakes](crypto-lab/06-crypto-mistakes.md)
 - [Readme](crypto-lab/README.md)
 
+## ctf-deep (7)
+
+- [01 Web Ctf](ctf-deep/01-web-ctf.md)
+- [02 Crypto Ctf](ctf-deep/02-crypto-ctf.md)
+- [03 Forensics Ctf](ctf-deep/03-forensics-ctf.md)
+- [04 Rev Ctf](ctf-deep/04-rev-ctf.md)
+- [05 Osint Ctf](ctf-deep/05-osint-ctf.md)
+- [06 Pwn Concepts](ctf-deep/06-pwn-concepts.md)
+- [Readme](ctf-deep/README.md)
+
 ## ctf-track (1)
 
 - [Readme](ctf-track/README.md)
@@ -250,6 +262,10 @@ Auto-generated index of this knowledge base.
 - [Practice Platforms](labs/practice-platforms.md)
 - [Readme](labs/README.md)
 - [Vulnerable Apps](labs/vulnerable-apps.md)
+
+## labs-data (1)
+
+- [Readme](labs-data/README.md)
 
 ## linux (38)
 
@@ -457,6 +473,10 @@ Auto-generated index of this knowledge base.
 - [06 Reverse Career Path](reverse-engineering/06-reverse-career-path.md)
 - [Readme](reverse-engineering/README.md)
 
+## scripts (1)
+
+- [Readme](scripts/README.md)
+
 ## secure-coding (6)
 
 - [01 Python Secure](secure-coding/01-python-secure.md)
@@ -531,9 +551,11 @@ Auto-generated index of this knowledge base.
 - [Sqlmap Essentials Uz Toliq](tools/sqlmap/SQLMap-Essentials-UZ-TOLIQ.md)
 - [Windows Tools](tools/windows-tools.md)
 
-## translations (1)
+## translations (3)
 
 - [Readme](translations/README.md)
+- [Readme](translations/uz/README.md)
+- [Start Here](translations/uz/START-HERE.md)
 
 ## vulnerabilities (15)
 
@@ -552,6 +574,10 @@ Auto-generated index of this knowledge base.
 - [Xss Lab](vulnerabilities/payload-labs/xss-lab.md)
 - [Readme](vulnerabilities/README.md)
 - [Responsible Disclosure](vulnerabilities/responsible-disclosure.md)
+
+## web-assessment-lab (1)
+
+- [Readme](web-assessment-lab/README.md)
 
 ## web-mastery (13)
 

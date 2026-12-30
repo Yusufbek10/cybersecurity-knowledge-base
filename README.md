@@ -84,7 +84,11 @@ cybersecurity-knowledge-base/
 ├── api-mastery/               # REST/GraphQL/versioning/webhooks/fuzzing safety
 ├── forensics-labs/            # hands-on evidence/timeline/PCAP labs
 ├── detection-content/         # starter Sigma-style YAML rules + tuning
-└── career-projects/           # 10 buildable portfolio projects
+├── career-projects/           # 10 buildable portfolio projects
+├── scripts/                   # runnable lab scripts (Python/Bash/PowerShell)
+├── labs-data/                 # synthetic logs/datasets for practice
+├── web-assessment-lab/        # end-to-end Juice Shop assessment project
+└── ctf-deep/                  # CTF category deep tracks
 ├── cloud-security/            # AWS/Azure/GCP and container security starters
 ├── mobile-security/           # mobile app security starter
 ├── iot-security/              # IoT/embedded security starter
