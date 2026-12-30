@@ -4,8 +4,11 @@ Detailed, practical command references for Linux, Windows CMD/PowerShell, Bash s
 
 ## Files
 
-- [Linux master command reference](linux-commands-master.md) — 120+ commands grouped by task.
+- [Linux master command reference](linux-commands-master.md) — grouped commands by task.
+- [Linux A–Z master table](linux-a-to-z.md) — quick lookup table.
 - [Windows CMD + PowerShell master](windows-cmd-powershell-master.md) — CMD, PowerShell, networking, users, services, logs, AD basics.
+- [PowerShell A–Z master table](powershell-a-to-z.md)
+- [Git / Docker / curl / tcpdump tables](git-docker-curl-tcpdump.md)
 - [Bash scripting for security labs](bash-scripting.md)
 - [PowerShell scripting for defense and labs](powershell-scripting.md)
 - [Python security scripts](python-security-scripts.md) — safe local automation examples.

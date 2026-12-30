@@ -49,6 +49,15 @@ cybersecurity-knowledge-base/
 ├── web-security/              # web basics, OWASP, API/auth security
 │   └── vulnerabilities/       # starter notes for common bug classes
 ├── blue-team/                 # logs, detection engineering, IR, hardening
+├── networking-mastery/        # 14 deep networking lessons
+├── python-mastery/            # Python for security, 12 lessons
+├── forensics/                 # DFIR artifacts, timelines, PCAP
+├── soc-labs/                  # blue-team scenario labs
+├── crypto-lab/                # hashing, passwords, TLS, JWT, OpenSSL
+├── ai-security/               # LLM/AI threat models and defenses
+├── cloud-labs/                # AWS/Azure/GCP/Docker/K8s/Terraform labs
+├── ctf-track/                 # beginner CTF roadmap
+├── quiz/                      # Linux/networking/PowerShell/web quizzes
 ├── cloud-security/            # AWS/Azure/GCP and container security starters
 ├── mobile-security/           # mobile app security starter
 ├── iot-security/              # IoT/embedded security starter
