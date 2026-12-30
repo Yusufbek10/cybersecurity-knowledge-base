@@ -38,6 +38,8 @@ cybersecurity-knowledge-base/
 ├── CONTRIBUTING.md            # how to add resources and guides
 ├── pentester-blueprint/       # Technology + Hacking Knowledge + Hacker Mindset
 ├── computer-science/          # CS fundamentals for security learners
+├── arsenal/                   # curated GitHub repos: 30-day Linux, payloads, tools
+├── command-reference/         # Linux / Windows / Bash / PowerShell / Python refs
 ├── assets/diagrams/           # original SVG diagrams
 ├── fundamentals/              # CIA triad, risk, cryptography, IAM, SOC
 ├── linux/                     # terminal, filesystem, permissions, hardening

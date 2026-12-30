@@ -10,6 +10,11 @@ Tools are only useful after understanding the system and legal boundaries. Do no
 - [Browser extensions](browser-extensions.md)
 - [SQLMap guide and Uzbek references](sqlmap/README.md)
 - [Imported cheat sheets and web bundles](cheat-sheets/README.md)
+- [Nmap detailed guide](nmap-guide.md)
+- [Ffuf detailed guide](ffuf-guide.md)
+- [Burp Suite and OWASP ZAP guide](burp-zap-guide.md)
+- [Python security tools](python-security-tools.md)
+- [GitHub arsenal](../arsenal/README.md)
 
 ## Featured tool: SQLMap
 

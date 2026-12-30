@@ -4,6 +4,10 @@
 
 Linux is central to servers, cloud, containers, security tools, and embedded systems. You do not need to become a kernel expert, but you should be comfortable with the terminal and system structure.
 
+## Detailed day-by-day course
+
+- [30-Day Linux Challenge](30-day-linux/README.md) — 30 daily lessons with commands, tasks, and security angles.
+
 ## Guides
 
 1. [Linux basics and commands](linux-basics.md)

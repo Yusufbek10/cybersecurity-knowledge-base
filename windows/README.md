@@ -4,6 +4,10 @@
 
 Windows is common in homes, offices, enterprise networks, and cloud environments. Security work often involves PowerShell, Event Viewer, Active Directory, Group Policy, and endpoint telemetry.
 
+## Detailed day-by-day course
+
+- [30-Day Windows Challenge](30-day-windows/README.md) — CMD, PowerShell, AD, logs, hardening, and scripting by day.
+
 ## Guides
 
 1. [Windows basics](windows-basics.md)

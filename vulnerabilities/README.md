@@ -2,6 +2,10 @@
 
 This section explains how vulnerabilities receive identifiers, how advisories are written, and how to research them responsibly.
 
+## Payload labs
+
+- [Safe payload labs](payload-labs/README.md) — XSS, SQLi, command injection, SSRF, IDOR, traversal, upload, CSRF/CORS, and auth labs with benign canaries.
+
 ## Guides
 
 1. [CVE, CWE, CVSS, GHSA, and NVD](cve-guide.md)
